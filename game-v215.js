@@ -4722,7 +4722,7 @@ panelRange = rimDist; enamelData=coatData;`),n.fragmentShader=`varying vec3 pane
   col=mix(col,haze,smoothstep(27.,125.,dist)*.54);
   gl_FragColor=vec4(col,1.);
  }
-`}});i.rotation.x=-ru/2;let s=i.getRenderTarget();s.texture.generateMipmaps=!0,s.texture.minFilter=Qi;let r=i.material.uniforms;return r.plates.value=$5(),r.marks.value=tD(),r.noiseMap.value=t,r.deck.value=n,e.add(i),i}async function d8(e,t){let[n,i]=await Promise.all([u8,h8].map(g=>new s0().loadAsync(g)));i.wrapS=i.wrapT=Ms,i.anisotropy=8,n.colorSpace=Wi,n.wrapS=Za;let s=new Ee(new RA(430,64,32),new Re({side:Ei,depthWrite:!1,uniforms:{sky:{value:n}},vertexShader:`varying vec3 w;
+`}});i.rotation.x=-ru/2;let s=i.getRenderTarget();s.texture.generateMipmaps=!0,s.texture.minFilter=Qi;let r=i.material.uniforms;return r.plates.value=$5(),r.marks.value=tD(),r.noiseMap.value=t,r.deck.value=n,e.add(i),i}async function d8(e,t){let[n,i]=await Promise.all([u8,h8].map(async g=>{for(let M=0;M<3;M++)try{return await new s0().loadAsync(M?g+"?retry="+M:g)}catch(b){if(M===2)throw b;document.getElementById("step").textContent="\u6B63\u5728\u91CD\u65B0\u52A0\u8F7D\u573A\u666F \xB7 "+(M+1)+"/2",await new Promise(H=>setTimeout(H,[520,1450][M]))}}));i.wrapS=i.wrapT=Ms,i.anisotropy=8,n.colorSpace=Wi,n.wrapS=Za;let s=new Ee(new RA(430,64,32),new Re({side:Ei,depthWrite:!1,uniforms:{sky:{value:n}},vertexShader:`varying vec3 w;
  void main(){w=position;gl_Position=projectionMatrix*viewMatrix*vec4(position+cameraPosition,1.);}`,fragmentShader:`varying vec3 w;uniform sampler2D sky;
  void main(){
   vec3 p=normalize(w);

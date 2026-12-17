@@ -7,7 +7,7 @@
  <meta name="description" content="驾驶游隼、蜂后、壁垒、库卡或奶蛙号迎战赫利俄斯。在机甲选择界面对比五台机甲的火力、机动、防护、控制与爆发。支持自动锁敌和手动瞄准切换、手机触控和360度自由视角。">
  <meta name="robots" content="noindex,nofollow">
  <link rel="preload" as="image" href="./cover-v19.webp">
- <link rel="preload" as="script" href="./game-v215.js">
+ <link rel="preload" as="script" href="./game-v215.js?cn=2">
  <link rel="preload" as="image" crossorigin="anonymous" href="./sky.webp">
  <link rel="preload" as="image" crossorigin="anonymous" href="./deck.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff5625' d='M0 9h48L33 23H12zm14 20h34L33 43H26zm18 19 29-29v18L40 57z'/%3E%3C/svg%3E">
@@ -1463,7 +1463,23 @@ html:has(#hud[data-rig="4"].unleashed:not([hidden])) #tools button:not(#pauseBtn
 </div>
 <div id="fail" hidden role="alert"></div>
 <noscript><style>#portable .notice{display:none}noscript{position:fixed;left:5vw;bottom:10vh;z-index:100;color:#fff;padding:1em;background:#071225}</style>请在启用 JavaScript 的浏览器中打开游戏。</noscript>
- <script src="./game-v215.js" onerror="let box=document.getElementById('portable');box.classList.remove('reading');document.getElementById('step').textContent='游戏加载中断';document.getElementById('help').textContent='请检查网络连接后刷新页面。'"></script></body></html>
+ <script>
+(function startGame(attempt){
+ const script=document.createElement("script")
+ script.src="./game-v215.js?cn=2"+(attempt?"&retry="+attempt:"")
+ script.onerror=function(){
+   const step=document.getElementById("step")
+   if(attempt<2){
+     step.textContent="正在重新连接 · "+(attempt+1)+"/2"
+     setTimeout(()=>startGame(attempt+1),[520,1450][attempt]);return
+   }
+   document.getElementById("portable").classList.remove("reading")
+   step.textContent="游戏加载中断"
+   document.getElementById("help").textContent="请检查网络连接后刷新页面。"
+ }
+ document.body.appendChild(script)
+})(0)
+</script></body></html>
 
 <!--
 The MIT License
