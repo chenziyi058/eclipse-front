@@ -7,11 +7,11 @@
  <meta name="description" content="驾驶游隼、蜂后、壁垒、库卡或奶蛙号迎战赫利俄斯。在机甲选择界面对比五台机甲的火力、机动、防护、控制与爆发。支持自动锁敌和手动瞄准切换、手机触控和360度自由视角。">
  <meta name="robots" content="noindex,nofollow">
  <link rel="preload" as="image" href="./cover-v19.webp">
- <link rel="preload" as="script" href="./game-v215.js?cn=2">
+ <link rel="preload" as="script" href="./game-v216.js?cn=1">
  <link rel="preload" as="image" crossorigin="anonymous" href="./sky.webp">
  <link rel="preload" as="image" crossorigin="anonymous" href="./deck.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff5625' d='M0 9h48L33 23H12zm14 20h34L33 43H26zm18 19 29-29v18L40 57z'/%3E%3C/svg%3E">
-<style>@font-face{font-family:OX;src:url("./oxanium.woff2") format("woff2");font-weight:100 1000}
+<style id="arenaStyle">@font-face{font-family:OX;src:url("./oxanium.woff2") format("woff2");font-weight:100 1000}
 :root{--poster:url("./cover-v19.webp");--fire:#ff5a20;--ice:#65edff;--pad:4.3vw;--unit:min(1vw,1.88vh);color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;touch-action:none}
 html,body,#view,.screen{width:100%;height:100%;overflow:hidden;margin:0}
@@ -1288,7 +1288,7 @@ html:has(#hud[data-rig="4"].unleashed:not([hidden])) #tools button:not(#pauseBtn
  </div>
  </main>
  <div id="difficulty"><span>作战难度</span><button id="difficultyBtn" aria-label="切换难度"><b>‹</b><em id="level">标准</em><b>›</b></button></div>
- <div id="release" aria-hidden="true"><i></i> V 2.15</div>
+ <div id="release" aria-hidden="true"><i></i> V 2.16</div>
 </section>
 <section id="hangar" class="screen" aria-labelledby="bayTitle" hidden>
  <div class="bayShade"></div>
@@ -1462,11 +1462,13 @@ html:has(#hud[data-rig="4"].unleashed:not([hidden])) #tools button:not(#pauseBtn
   </div>
 </div>
 <div id="fail" hidden role="alert"></div>
-<noscript><style>#portable .notice{display:none}noscript{position:fixed;left:5vw;bottom:10vh;z-index:100;color:#fff;padding:1em;background:#071225}</style>请在启用 JavaScript 的浏览器中打开游戏。</noscript>
- <script>
+<noscript>请在启用 JavaScript 的浏览器中打开游戏。</noscript><script>
+var EclipseViewport=(()=>{var d=Object.defineProperty;var u=Object.getOwnPropertyDescriptor;var m=Object.getOwnPropertyNames;var g=Object.prototype.hasOwnProperty;var x=(t,e)=>{for(var r in e)d(t,r,{get:e[r],enumerable:!0})},w=(t,e,r,o)=>{if(e&&typeof e=="object"||typeof e=="function")for(let i of m(e))!g.call(t,i)&&i!==r&&d(t,i,{get:()=>e[i],enumerable:!(o=u(e,i))||o.enumerable});return t};var v=t=>w(d({},"__esModule",{value:!0}),t);var L={};x(L,{arena:()=>n,gameRect:()=>M,gameX:()=>y,gameY:()=>b});var n={width:innerWidth,height:innerHeight,turned:!1},y=t=>n.turned?t.clientY:t.clientX,b=t=>n.turned?n.height-t.clientX:t.clientY;function M(t){let e=t.getBoundingClientRect();return n.turned?new DOMRect(e.top,n.height-e.right,e.height,e.width):e}var s=document.documentElement,h=matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>0&&(!matchMedia("(hover:hover)").matches||/iPhone|iPad|Android/i.test(navigator.userAgent)),l=document.getElementById("arenaStyle")||document.querySelector("style"),p=l.textContent,c;function E(t){return t.replace(/(min|max)-aspect-ratio:\s*([\d.]+)\s*\/\s*([\d.]+)/g,(e,r,o,i)=>(r==="min"?"max":"min")+"-aspect-ratio:"+i+"/"+o).replace(/\b(width|height|portrait|landscape)\b/g,e=>({width:"height",height:"width",portrait:"landscape",landscape:"portrait"})[e])}function P(){return p.replace(/url\([^)]*\)|@media[^{]+|(?:\d*\.)?\d+v[wh]\b|safe-area-inset-(?:left|right|top|bottom)/g,t=>t.startsWith("url(")?t:t.startsWith("@media")?E(t):t.startsWith("safe-area-")?"safe-area-inset-"+{top:"right",right:"bottom",bottom:"left",left:"top"}[t.split("-").pop()]:"calc("+t.slice(0,-2)+" * var(--arena-v"+t.slice(-1)+"))")+["body{position:fixed;left:0;top:0;width:var(--arena-w);height:var(--arena-h);transform:translateX(var(--arena-h)) rotate(90deg);transform-origin:0 0}","#compareRigs[open]{position:fixed;inset:50% auto auto 50%;margin:0;transform-origin:center;transform:translate(-50%,-50%) rotate(90deg);max-width:calc(var(--arena-w) - var(--margin-x)*2);max-height:calc(var(--arena-h) - var(--margin-y)*2)}"].join(`
+`)}var a;function C(){if(a||matchMedia("(display-mode:fullscreen)").matches)return;a=document.createElement("div"),a.style.cssText="position:absolute;z-index:120;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);display:flex;align-items:center;gap:12px;white-space:nowrap;padding:12px 19px;background:#081421eb;color:#f5f9ff;border:1px solid #ffa45480;border-left:3px solid #ff8426;font-size:15px;letter-spacing:.08em;pointer-events:none;box-shadow:0 5px 30px #0005",a.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true" style="color:#ff8426;width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="10" y="5" width="12" height="22" rx="2.5"/><path d="M15 24h2"/></svg><span>\u6A2A\u63E1\u624B\u673A\u6E38\u73A9</span>',document.body.append(a),matchMedia("(prefers-reduced-motion:reduce)").matches||(a.firstChild.animate([{transform:"rotate(0)"},{transform:"rotate(-90deg)"}],{duration:700,delay:180,fill:"forwards",easing:"ease-in-out"}),a.animate([{opacity:1,offset:0},{opacity:1,offset:.8},{opacity:0,offset:1}],{duration:2200,fill:"forwards"}));let t=()=>a.remove();addEventListener("pointerdown",t,{once:!0,capture:!0}),setTimeout(t,2250)}function f(){let t=Math.max(1,innerWidth),e=Math.max(1,innerHeight),r=h&&e>t,o=r!==n.turned;n.width=r?e:t,n.height=r?t:e,n.turned=r,r&&(s.style.setProperty("--arena-w",e+"px"),s.style.setProperty("--arena-h",t+"px"),s.style.setProperty("--arena-vw",e/100+"px"),s.style.setProperty("--arena-vh",t/100+"px")),o&&(r&&(c??=P()),l.textContent=r?c:p,s.classList.toggle("turned",r),r||a?.remove(),window.dispatchEvent(new Event("arenaturn")))}f();n.turned&&C();addEventListener("resize",f,{capture:!0});h&&document.addEventListener("fullscreenchange",()=>{if(document.fullscreenElement)try{screen.orientation?.lock?.("landscape")?.catch(()=>{})}catch{}});return v(L);})();
+
 (function startGame(attempt){
  const script=document.createElement("script")
- script.src="./game-v215.js?cn=2"+(attempt?"&retry="+attempt:"")
+ script.src="./game-v216.js?cn=1"+(attempt?"&retry="+attempt:"")
  script.onerror=function(){
    const step=document.getElementById("step")
    if(attempt<2){
