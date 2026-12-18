@@ -7,7 +7,7 @@
  <meta name="description" content="创建双人房间，一起挑战赫利俄斯或进行机甲对决。支持单人出击与十六台机甲。在机甲选择界面对比十六台机甲的火力、机动、防护、控制与爆发。支持自动锁敌和手动瞄准切换、手机触控和360度自由视角。">
  <meta name="robots" content="noindex,nofollow">
  <link rel="preload" as="image" href="./cover-v19.webp">
- <link rel="preload" as="script" href="./game-v226.js?cn=1">
+ <link rel="preload" as="script" href="./game-v227.js?cn=1">
  <link rel="preload" as="image" crossorigin="anonymous" href="./sky.webp">
  <link rel="preload" as="image" crossorigin="anonymous" href="./deck.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff5625' d='M0 9h48L33 23H12zm14 20h34L33 43H26zm18 19 29-29v18L40 57z'/%3E%3C/svg%3E">
@@ -1484,6 +1484,51 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
  width:var(--toolSize);padding:0
 }
 #tools:has(#aimMode:not([hidden])) #quality{width:var(--toolSize);min-width:var(--toolSize);padding:0}
+
+/* Xbox control hints mirror the current input device. */
+.padHelp,.padBay,.padOnly{display:none}
+.padMode .padFocus{outline:2px solid white!important;outline-offset:-3px!important;box-shadow:inset 0 0 0 5px #118ab2,inset 0 0 25px #69e0ff55,0 0 15px #51d5ff80!important;z-index:2}
+.padMode #home #release{font-size:0}
+.padMode #home #release i{display:none}
+.padMode #release:after{content:'XBOX    /    A 确认　 Y 指南';font:700 clamp(11px,1.03vw,17px) OX,sans-serif;letter-spacing:.045em;color:#eefaff;text-shadow:0 1px 4px #000}
+.padMode .padBay{display:inline-block;color:#d7eaff;font-size:clamp(11px,1vw,16px);white-space:nowrap;letter-spacing:.04em}
+.padBay b,#padGuide strong{color:#85ecff}
+.padMode .padOnly,.padMode .padHelp{display:block}
+.padMode .padHelp{line-height:2;font-size:.85em;margin-top:.55em}
+.padMode #hud #self .hint,.padMode #hud #stick,.padMode .kbdHelp,.padMode .pointerGuide{display:none}
+.padMode #hud.touchDeck .padHelp{display:none}
+.padMode #hud.touchDeck #self:before{content:'RT 连射   ·   X 瞄准   ·   RS↓ 回正';display:block;font:700 .94em/1.7 OX,sans-serif;white-space:pre;color:#ddfaff}
+.padMode #hud.touchDeck #weapons button kbd{display:block;grid-area:1/1;justify-self:start;font:700 1em OX,sans-serif;border:0;background:none;color:var(--tone);padding:0}
+.padMode #hud.touchDeck #weapons button svg{display:none}
+.padMode #hud.touchDeck #transformBtn:before{content:'RB';font:700 .94em OX,sans-serif}
+.padMode #hud.touchDeck #transformBtn svg,.padMode #hud.touchDeck #transformBtn kbd{display:none}
+.padMode #pilotOps kbd{display:block}
+.padMode #pilotOps svg{display:none}
+.padMode #hud.touchDeck #ascendBtn span:before{content:'A '}
+.padMode #hud.touchDeck #descendBtn span:before{content:'B '}
+.padMode #hud.touchDeck #altControls kbd{display:none}
+#padGuide{border-left:2px solid #6bc7f9;padding:.6em .9em;background:#2146694d;font-size:clamp(11px,1.03vw,16px);margin:.45em 0 .7em;color:#deedfc}
+#padGuide>div{display:grid;grid-template-columns:repeat(4,1fr);gap:.52em .32em;margin:.6em 0}
+#padGuide span{white-space:nowrap}
+#padGuide small{font-size:.93em;color:#b0c9df;line-height:1.6}
+#padGuide kbd,.padHelp kbd{display:inline-block;color:white;border:1px solid #a6c8db73;background:#07121e;border-radius:3px;padding:.04em .31em;font:700 1em OX,sans-serif}
+html:not(.padMode) #padGuide{display:none}
+html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任意手柄键显示按键指南';color:#90dae9;font-size:.87em}
+@media(max-width:740px){
+ #padGuide>div{grid-template-columns:repeat(3,1fr)}
+ .padMode #bayTitle{display:none}
+ .padMode .padBay{letter-spacing:0}
+}
+
+.padMode #hud.touchDeck #weapons button:is(.active,.full) kbd{color:#061323}
+.padMode #hud.touchDeck #weapons #ultBtn.full kbd{background:#051221;color:var(--tone);padding:0 .3em}
+.padMode .netPanel header span{font-size:0}
+.padMode .netPanel header span:before{content:'LB / RB  选机';font:700 clamp(10px,1.2vw,17px) OX,sans-serif;color:#92e9ff}
+.padMode .netPanel:has(#roomJoin:not([hidden])) header span:before{content:'A 输入　 X 删除'}
+.padMode .netPanel:has(#roomWait:not([hidden])) header span:before{content:'B 返回'}
+.padMode #opConfirm:not(:disabled):before{content:'Y';font:700 1em OX,sans-serif;border:1px solid currentColor;border-radius:50%;padding:.1em .38em;margin-right:.42em}
+.padMode #photoTip{font-size:0}
+.padMode #photoTip:after{content:'RS 旋转　 LT / RT 缩放　 X 切换　 Y 隐藏　 B 返回';font:700 clamp(10px,1vw,16px) OX,sans-serif}
 </style>
 </head><body>
 <svg width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -1575,13 +1620,13 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
  </div>
  </main>
  <div id="difficulty"><span>作战难度</span><button id="difficultyBtn" aria-label="切换难度"><b>‹</b><em id="level">标准</em><b>›</b></button></div>
- <div id="release" aria-hidden="true"><i></i> V 2.26</div>
+ <div id="release" aria-hidden="true"><i></i> V 2.27</div>
 </section>
 <section id="hangar" class="screen" aria-labelledby="bayTitle" hidden>
  <div class="bayShade"></div>
  <header id="bayTop">
   <button id="toTitle" aria-label="返回首页" title="返回首页 (Esc)"><svg viewBox="0 0 24 24" fill="none"><path fill="none" stroke="currentColor" stroke-width="2" d="m11 4-8 8 8 8M4 12h17"/></svg></button>
-  <h2 id="bayTitle">机甲选择</h2>
+  <h2 id="bayTitle">机甲选择</h2><span class="padBay">← → 选机　<b>A</b> 出击　<b>X</b> 试射　<b>Y</b> 对比</span>
  </header>
  <div id="pilotView" aria-hidden="true">
   <div class="bayTicks"></div><div class="bayTicks"></div>
@@ -1713,6 +1758,7 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
   <div id="statusLine" hidden></div><div class="id"><svg><use href="#logo"/></svg><span><em id="hudName">游隼</em> <b id="hudCode">K–07</b></span><strong id="hpValue">1000</strong></div>
   <div class="track armor"><i id="php"></i></div>
   <div class="boost"><div class="track"><i id="d1"></i></div><div class="track"><i id="d2"></i></div></div>
+  <div class="padHelp"><kbd>LS</kbd> 移动　<kbd>RS</kbd> 视角<br><kbd>X</kbd> 切换瞄准　<kbd>RS↓</kbd> 回正</div>
   <div class="hint"><kbd>WASD</kbd> 移动 <kbd>空格</kbd> <span id="dashHint">喷跃</span></div>
   <div class="hint"><span class="pointerHelp"><kbd>Tab</kbd> <span id="cursorHint">锁定鼠标</span></span></div>
   <div class="hint pointerTip"><kbd>中键</kbd> 轻点回正 · 按住转向</div>
@@ -1752,9 +1798,17 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
  <small id="eyebrow">FIELD MANUAL</small>
  <h2 id="heading">操作指南</h2>
  <div id="manualBody">
+  <div id="padGuide">
+   <strong>Xbox 手柄</strong>
+   <div><span><kbd>LS</kbd> 移动</span><span><kbd>RS</kbd> 转动视角</span><span><kbd>RT</kbd> 连射</span><span><kbd>LT</kbd> 副武器</span>
+   <span><kbd>LB</kbd> 定向位移</span><span><kbd>RB</kbd> 特殊 / 变形</span><span><kbd>X</kbd> 切换瞄准</span><span><kbd>Y</kbd> 大招</span>
+   <span><kbd>A / B</kbd> 升高 / 降低</span><span><kbd>RS↓</kbd> 回正</span><span><kbd>LS↓</kbd> 按住精瞄</span><span><kbd>☰</kbd> 暂停</span></div>
+   <small>按下摇杆触发 LS↓、RS↓。单人按视图键摄影，暂停时上下滚动说明。<br>库卡十字键　↑ 快换　← 拆解　→ 搬运　↓ 炮台</small>
+  </div>
   <p class="pilotTips" id="manualAction"></p>
-  <p>点右上角「自动」或按 X 切换手动瞄准。准星靠近敌机会减速跟随，按住开火可辅助对准，快速划开即可脱离。左摇杆控制移动和位移方向，右半屏轻点普攻，长按连射，按住后滑动跟枪。直接滑动只转视角，双指或滚轮缩放。副武器和技能点对应按钮释放。僚机自主攻击。</p>
+  <p class="pointerGuide">点右上角「自动」或按 X 切换手动瞄准。准星靠近敌机会减速跟随，按住开火可辅助对准，快速划开即可脱离。左摇杆控制移动和位移方向，右半屏轻点普攻，长按连射，按住后滑动跟枪。直接滑动只转视角，双指或滚轮缩放。副武器和技能点对应按钮释放。僚机自主攻击。</p>
   <p class="accent" id="manualTips"></p>
+  <p class="padOnly">菜单用左摇杆或十字键选择，A 确认，B 返回。联机选机用 LB / RB，输码时 X 删除。暂停时左右选操作，上下滚动，Y 切换画质。</p>
   <p class="kbdHelp">WASD 或方向键移动　左键 / J 连射　右键 / Q / K 副武器　空格 / Shift 沿移动方向机动　T 特殊功能　R / C 飞行升降　E 大招<br>中键按住转向，轻点回正。手动瞄准时拖动左键跟枪，按 Tab 锁定鼠标后可直接转向，再按一次释放。</p>
  </div>
  <div id="results" hidden>
@@ -1790,7 +1844,7 @@ var EclipseViewport=(()=>{var c=Object.defineProperty;var b=Object.getOwnPropert
 
 (function startGame(attempt){
  const script=document.createElement("script")
- script.src="./game-v226.js?cn=1"+(attempt?"&retry="+attempt:"")
+ script.src="./game-v227.js?cn=1"+(attempt?"&retry="+attempt:"")
  script.onerror=function(){
    const step=document.getElementById("step")
    if(attempt<2){
