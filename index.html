@@ -3,11 +3,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>蚀日重装 · 五机出击</title>
- <meta name="description" content="创建双人房间，一起挑战赫利俄斯或进行机甲对决。支持单人出击与五台机甲。在机甲选择界面对比五台机甲的火力、机动、防护、控制与爆发。支持自动锁敌和手动瞄准切换、手机触控和360度自由视角。">
+<title>蚀日重装 · 十一机出击</title>
+ <meta name="description" content="创建双人房间，一起挑战赫利俄斯或进行机甲对决。支持单人出击与十一台机甲。在机甲选择界面对比十一台机甲的火力、机动、防护、控制与爆发。支持自动锁敌和手动瞄准切换、手机触控和360度自由视角。">
  <meta name="robots" content="noindex,nofollow">
  <link rel="preload" as="image" href="./cover-v19.webp">
- <link rel="preload" as="script" href="./game-v221.js?cn=1">
+ <link rel="preload" as="script" href="./game-v222.js?cn=1">
  <link rel="preload" as="image" crossorigin="anonymous" href="./sky.webp">
  <link rel="preload" as="image" crossorigin="anonymous" href="./deck.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff5625' d='M0 9h48L33 23H12zm14 20h34L33 43H26zm18 19 29-29v18L40 57z'/%3E%3C/svg%3E">
@@ -1383,6 +1383,36 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
 
 /* Four-digit codes stay legible at arm's length. */
 #roomCode,#pinEntry{letter-spacing:.2em;font-variant-numeric:tabular-nums}
+#hangar #roster,#linkPilots,#ratingsGrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+#hangar #roster{margin:1em 0 .7em;gap:.34em}
+#hangar #roster button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.16em;min-height:3.65em;padding:.28em .06em}
+#hangar #roster button svg{width:2.17em;height:1.62em}
+#hangar #roster button span,#hangar #pilot4 span{font-size:1.03em;letter-spacing:.04em}
+#hangar #roster small{display:none}
+#linkPilots button{height:clamp(33px,10vh,64px)}
+#compareRigs{max-height:93vh;overflow-y:auto}
+#ratingsGrid .ratingChart{max-height:26vh}
+#hud.scoped:before{content:'';position:absolute;pointer-events:none;inset:0;background:radial-gradient(circle,transparent 35vh,#03112252 39vh,#061121da 41vh,#020610f5 77vh)}
+#hud.scoped:after{content:'';position:absolute;pointer-events:none;width:73vh;height:73vh;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #9fe6ffad;border-radius:50%;box-shadow:0 0 0 1.2vh #0f24314d,0 0 0 1.3vh #d1fdff33;background:linear-gradient(#b9ebff99 0 0) center / 100% 1px no-repeat,linear-gradient(#b9ebff99 0 0) center / 1px 100% no-repeat}
+@media(max-height:535px){
+ #hangar #roster{margin:.48em 0;gap:.29em}
+ #hangar #roster button{min-height:3.15em;padding:.2em .01em}
+ #hangar #roster button svg{width:1.81em;height:1.33em}
+ #linkPilots button svg{width:1.67em;height:1.24em}
+ #linkPilots button{font-size:10px}
+}
+#ratingsGrid .miniPlot{height:min(15vw,27vh,216px)}
+@media (max-height:540px){
+ #ratingsGrid .miniPlot{height:min(15vw,23vh)}
+ #compareRigs{padding:7px 10px}
+ #ratingsGrid button{gap:.12em;padding-bottom:.25em}
+ #compareRigs p{display:none}
+ #ratingsGrid .ratingTitle{padding:.22em .32em}
+}
+@media (max-height:345px){
+ #hangar #roster button{min-height:2.98em;padding:0}
+ #hangar #roster{margin:.29em 0}
+}
 </style>
 </head><body>
 <svg width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -1414,6 +1444,12 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
 <symbol id="microWing" viewBox="0 0 40 28"><path d="M7 13 18 3 25 1 22 7 11 17ZM15 17 27 7 34 5 31 11 19 21Z M21 23 33 13 39 11 36 17 24 27ZM1 24 9 17 6 16 0 21ZM5 27 14 19 16 21 10 27ZM16 27 20 23 18 22 12 27Z"/></symbol>
 <symbol id="orbitalWing" viewBox="0 0 40 28"><path d="M19 1H25L22 20H18Z M9 5H13L16 18H14Z M31 5H35L26 18H24Z"/><path fill="none" stroke="currentColor" stroke-width="2.4" d="M10 16C1 17 0 25 20 25S39 17 30 16"/></symbol>
 <symbol id="altUp" viewBox="0 0 16 12"><path d="M0 7 8 0 16 7V11L8 5 0 11Z"/></symbol>
+<symbol id="crest5" viewBox="0 0 48 36"><path d="M3 2l18 7 3 7 3-7 18-7-8 21-13 12-13-12zm10 11 4 8 6 2-3-6zm22 0-7 4-3 6 6-2z" fill-rule="evenodd"/></symbol>
+<symbol id="crest6" viewBox="0 0 48 36"><path d="M1 18 15 6h5v5l-9 7 9 7v5h-5zm46 0L33 6h-5v5l9 7-9 7v5h5z"/><circle cx="24" cy="18" r="6"/></symbol>
+<symbol id="crest7" viewBox="0 0 48 36"><g fill="none" stroke="currentColor" stroke-width="3.6"><circle cx="24" cy="18" r="14"/><ellipse cx="24" cy="18" rx="22" ry="7" transform="rotate(-24 24 18)"/></g><circle cx="24" cy="18" r="4"/></symbol>
+<symbol id="crest8" viewBox="0 0 48 36"><path d="M0 2l17 8 2 9L7 14zm5 16 13 5 3 9-11-6zm43-16-17 8-2 9 12-5zm-5 16-13 5-3 9 11-6zM24 3l4 8-4 19-4-19z"/></symbol>
+<symbol id="crest9" viewBox="0 0 48 36"><path d="M4 7h8v11H4zm10-4h8v15h-8zm10-2h8v17h-8zm10 5h8v12h-8zM5 20h37l-8 14H14z"/></symbol>
+<symbol id="crest10" viewBox="0 0 48 36"><path d="M7 1h34L30 17v2l11 16H7l11-16v-2zm11 6 6 9 6-9zm6 14-6 9h12z" fill-rule="evenodd"/></symbol>
 <symbol id="crest4" viewBox="0 0 48 36">
  <path fill-rule="evenodd" d="M12 9C11 1 23-2 28 4C30 7 31 10 35 15C44 30 35 35 23 35C10 35 4 28 11 18Q15 12 12 9ZM17 6a3.4 3.4 0 1 0 6.8 0A3.4 3.4 0 1 0 17 6ZM11 11H20V9.5H11ZM10 25C12 16 21 13 26 22L18 25L19 28L29 24L32 19Q34 24 30 26Q19 36 10 28Z"/>
  <circle cx="21" cy="6" r="1.85"/>
@@ -1463,7 +1499,7 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
  </div>
  </main>
  <div id="difficulty"><span>作战难度</span><button id="difficultyBtn" aria-label="切换难度"><b>‹</b><em id="level">标准</em><b>›</b></button></div>
- <div id="release" aria-hidden="true"><i></i> V 2.21</div>
+ <div id="release" aria-hidden="true"><i></i> V 2.22</div>
 </section>
 <section id="hangar" class="screen" aria-labelledby="bayTitle" hidden>
  <div class="bayShade"></div>
@@ -1503,7 +1539,7 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
  <div id="hangars"><button id="trial" aria-keyshortcuts="B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8"/><path d="M12 0V7M12 17V24M0 12H7M17 12H24"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>武器试射</button><button id="garage"><svg viewBox="0 0 28 22"><path fill="none" stroke="currentColor" stroke-width="1.9" d="M2 6h6l2-3h8l2 3h6v14H2Z"/><circle cx="14" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>机体鉴赏</button></div>
   </div>
   <div class="bayRecord"><span id="bayLevel"></span><small id="best"></small>
-   <button id="compareOpen" aria-haspopup="dialog" aria-controls="compareRigs"><svg viewBox="0 0 24 22" fill="none" aria-hidden="true"><path d="M9 4H2v14h7M15 4h7v14h-7M12 1v20" fill="none" stroke="currentColor" stroke-width="2"/></svg>五机对比</button>
+   <button id="compareOpen" aria-haspopup="dialog" aria-controls="compareRigs"><svg viewBox="0 0 24 22" fill="none" aria-hidden="true"><path d="M9 4H2v14h7M15 4h7v14h-7M12 1v20" fill="none" stroke="currentColor" stroke-width="2"/></svg>机甲对比</button>
   </div>
  </div>
 </section>
@@ -1675,7 +1711,7 @@ var EclipseViewport=(()=>{var c=Object.defineProperty;var b=Object.getOwnPropert
 
 (function startGame(attempt){
  const script=document.createElement("script")
- script.src="./game-v221.js?cn=1"+(attempt?"&retry="+attempt:"")
+ script.src="./game-v222.js?cn=1"+(attempt?"&retry="+attempt:"")
  script.onerror=function(){
    const step=document.getElementById("step")
    if(attempt<2){
