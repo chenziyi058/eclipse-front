@@ -1413,6 +1413,16 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
  #hangar #roster button{min-height:2.98em;padding:0}
  #hangar #roster{margin:.29em 0}
 }
+@media (max-height:359px) and (orientation:landscape){
+ .touchViewport #hangar #chooser,#hangar #chooser{top:50.7%;scale:.918;transform-origin:left center}
+ #hangar #capabilities{height:clamp(86px,30vh,103px)}
+ #compareOpen{min-height:24px}
+}
+@media (max-width:720px) and (orientation:landscape){
+ #ratingsGrid .ratingTitle{gap:.34em;font-size:11px}
+ #ratingsGrid .ratingTitle b{white-space:nowrap}
+ #ratingsGrid .ratingTitle svg{width:1.56em}
+}
 </style>
 </head><body>
 <svg width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg">
