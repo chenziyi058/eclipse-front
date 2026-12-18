@@ -7,7 +7,7 @@
  <meta name="description" content="创建双人房间，一起挑战赫利俄斯或进行机甲对决。支持单人出击与五台机甲。在机甲选择界面对比五台机甲的火力、机动、防护、控制与爆发。支持自动锁敌和手动瞄准切换、手机触控和360度自由视角。">
  <meta name="robots" content="noindex,nofollow">
  <link rel="preload" as="image" href="./cover-v19.webp">
- <link rel="preload" as="script" href="./game-v219.js?cn=1">
+ <link rel="preload" as="script" href="./game-v220.js?cn=1">
  <link rel="preload" as="image" crossorigin="anonymous" href="./sky.webp">
  <link rel="preload" as="image" crossorigin="anonymous" href="./deck.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff5625' d='M0 9h48L33 23H12zm14 20h34L33 43H26zm18 19 29-29v18L40 57z'/%3E%3C/svg%3E">
@@ -522,7 +522,7 @@ html:has(#portable:not([hidden])) #hangars{visibility:hidden}
  #tools #recenter span{font-size:.89em}
 }
 @media(orientation:landscape) and (max-width:610px){
- #tools:has(#recenter:not([hidden])){right:max(2vw,calc(var(--right) + 4px))}
+ 
  #tools #recenter span{display:none}
 }
 /* Independent sights and a compact toggle beside the camera tools. */
@@ -548,7 +548,7 @@ html:has(#portable:not([hidden])) #hangars{visibility:hidden}
 }
 @media(pointer:coarse),(max-width:1120px){#tools #aimMode kbd{display:none}}
 @media(orientation:landscape) and (max-width:1040px){
- #tools:has(#aimMode:not([hidden])){right:max(2vw,calc(var(--right) + 6px));gap:4px}
+ #tools:has(#aimMode:not([hidden])){gap:4px}
  #tools #aimMode,#tools #recenter{padding:0 .51em;gap:.29em}
  #hud #bossHud{width:35vw}
 }
@@ -933,14 +933,14 @@ svg.combatRadar{position:absolute;inset:0;width:100%;height:100%;fill:none;displ
 #ratingsGrid button:focus-visible{outline:2px solid var(--tone);outline-offset:-3px}
 #compareRigs::backdrop{-webkit-backdrop-filter:blur(7px)}
 @media(orientation:landscape) and (max-height:345px){
- #bayTop,#hangar:not([hidden])~#tools{top:max(5px,var(--top))}
+ #bayTop,#hangar:not([hidden])~:is(#tools,#fullscreen){top:max(5px,var(--top))}
  #hangar #chooser{top:52.5%}
  #rigName{font-size:2.75em}
  #hangar #roster button{min-height:37px}
 }
 @media(orientation:landscape) and (min-height:346px) and (max-height:460px){
  #hangar #chooser{top:min(52%,calc(54% - var(--bottom)*.47))}
- #bayTop,#hangar:not([hidden])~#tools{top:max(2.65%,calc(var(--top) + 5px))}
+ #bayTop,#hangar:not([hidden])~:is(#tools,#fullscreen){top:max(2.65%,calc(var(--top) + 5px))}
 }
 /* Amphibious acoustic wing */
 #hangar #roster{grid-template-columns:repeat(5,minmax(0,1fr));gap:.38em}
@@ -1301,6 +1301,85 @@ html:has(#hud[data-rig="4"].unleashed:not([hidden])) #tools button:not(#pauseBtn
 #tools #guide svg{height:1.35em;width:1.35em}
 #roomLobby .netGo{transition:none}
 #roomLobby .netGo:enabled{color:#0c1019}
+
+/* Reserve the outermost tool slot across all screens, including loading and photo mode. */
+:root{--corner:max(var(--pad),calc(var(--right) + 6px));--toolSize:clamp(36px,2.65rem,54px);--toolGap:6px}
+#fullscreen,.fullToggle{
+ width:var(--toolSize);height:var(--toolSize);display:grid;place-items:center;
+ color:#f3f9ff;background:rgba(7,17,27,.83);border:1px solid #bbd3e565;
+ backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);touch-action:manipulation
+}
+#fullscreen{
+ position:absolute;top:max(4.7%,calc(var(--top) + 6px));right:var(--corner);z-index:111
+}
+.fullToggle svg{width:56%;height:56%;pointer-events:none}
+.fullToggle[aria-pressed=true]{color:#a1f9ff;border-color:#9fe8f5ad}
+@media(hover:hover){.fullToggle:hover,#fullscreen:hover{background:#e8f9ff;color:#061321}}
+#tools{right:calc(var(--corner) + var(--toolSize) + var(--toolGap))}
+#phaseBox{right:calc(var(--corner) + var(--toolSize) + var(--toolGap))}
+#dialogFull{margin-left:auto;flex-shrink:0}
+#compareRigs #compareClose{margin-left:0}
+html:has(#compareRigs[open]) #fullscreen{visibility:hidden}
+#fullTip{position:absolute;z-index:119;top:calc(max(4.7%,var(--top) + 6px) + var(--toolSize) + 9px);
+ right:var(--corner);width:max-content;max-width:min(345px,72vw);background:#061321f5;border:1px solid #94b4c670;
+ border-left:3px solid #ff792f;padding:10px 14px;font-size:13px;line-height:1.58;pointer-events:none;color:white;
+ box-shadow:0 3px 18px #0006}
+#compareRigs #fullTip{right:10px;top:54px}
+
+html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;--toolGap:5px}
+.touchViewport #tools{gap:var(--toolGap)}
+.touchViewport #tools button{height:var(--toolSize);padding-block:0}
+.touchViewport #tools button:not(#guide,#aimMode,#recenter){width:var(--toolSize)}
+.touchViewport #home main{transform-origin:left center;scale:.925}
+.touchViewport #home #brand,.touchViewport #difficulty{scale:.94;transform-origin:left center}
+.touchViewport #hangar #chooser{scale:.94;transform-origin:left center}
+.touchViewport .netPanel{scale:.94;transform-origin:left center}
+.touchViewport #netDock{scale:.94;transform-origin:right bottom}
+.touchViewport #modal article{scale:.94}
+.touchViewport #hud #bossHud{scale:.93;transform-origin:left top}
+.touchViewport #ticker,.touchViewport #pilotOps{scale:.94;transform-origin:left top}
+.touchViewport #hud.touchDeck{
+ --cell:min(10.44vw,128px,calc((100vw - var(--lx) - var(--rx) - 30px) / 7.46));
+ --chip:clamp(44px,11.05vh,55px);--gap:clamp(6px,2.1vh,12px);
+ --padSize:clamp(84px,min(24.8vh,16vw),136px)
+}
+.touchViewport #hud.touchDeck #weapons{font-size:clamp(10px,1.34vw,15px)}
+.touchViewport #hud.touchDeck #transformBtn{font-size:clamp(10px,1.36vw,15px)}
+.touchViewport #hud.touchDeck #self{font-size:clamp(10px,1.21vw,15px)}
+.touchViewport #hud.touchDeck #reticle{scale:.94;transform-origin:0 0}
+.touchViewport #hud.touchDeck #note{font-size:clamp(10px,1.36vw,15px)}
+.touchViewport #hud.touchDeck #stick .padTrack:after{content:"";position:absolute;inset:-12%;pointer-events:auto;border-radius:50%}
+.touchViewport #hud.touchDeck.unleashed #stick .padTrack:after{pointer-events:none}
+@media(max-width:920px){
+ .touchViewport #tools #recenter span{display:none}
+ .touchViewport #tools #recenter{padding:0;width:var(--toolSize)}
+ .touchViewport #tools #aimMode{padding:0 .4em}
+ .touchViewport #hud #bossHud{width:32vw}
+}
+@media(max-width:748px){
+ html.touchViewport{--toolSize:34px;--toolGap:4px;--corner:max(1.8vw,calc(var(--right) + 4px))}
+ .touchViewport #tools #aimMode span{display:none}
+ .touchViewport #tools #aimMode{padding:0;width:var(--toolSize)}
+ .touchViewport #tools button{min-width:var(--toolSize);min-height:var(--toolSize)}
+ .touchViewport #hud #bossHud{width:30vw}
+ .touchViewport #hud.touchDeck #self{width:calc(var(--rail) + 9px)}
+ .touchViewport #hud.touchDeck #weapons button{padding-inline:.32em}
+ .touchViewport #hangar #chooser,.touchViewport .netPanel{scale:.97}
+}
+@media(max-width:640px){
+ html.touchViewport{--toolSize:32px;--toolGap:3px}
+ .touchViewport #hud #bossHud{width:29vw;left:44%}
+ .touchViewport #hud.touchDeck{--cell:min(11.2vw,calc((100vw - var(--lx) - var(--rx) - 30px) / 7.46))}
+ .touchViewport #hud.touchDeck #transformBtn{gap:2px}
+ .touchViewport #hud.touchDeck #weapons button{padding-inline:.27em}
+}
+
+.touchViewport #opCard{max-width:calc(100vw - 2 * (var(--corner) + var(--toolSize) + 5px))}
+.touchViewport #hud.touchDeck #weapons button::after,
+.touchViewport #hud.touchDeck #transformBtn::after{content:"";position:absolute;inset:-2px;pointer-events:auto}
+.touchViewport #hud.touchDeck #weapons button{overflow:visible}
+.touchViewport #hud.touchDeck.unleashed #weapons button::after,
+.touchViewport #hud.touchDeck.unleashed #transformBtn::after{pointer-events:none}
 </style>
 </head><body>
 <svg width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -1309,6 +1388,7 @@ html:has(#hud[data-rig="4"].unleashed:not([hidden])) #tools button:not(#pauseBtn
 <symbol id="manual" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 6v15M2 4q5-1 10 1.6Q17 3 22 4v15q-5-1-10 1.6Q7 18 2 19z"/></symbol>
 <symbol id="sound" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
 <symbol id="silent" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2z"/><path fill="none" stroke="currentColor" stroke-width="1.8" d="m15 9 7 7m0-7-7 7"/></symbol>
+<symbol id="unfull" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 9h6V3M3 15h6v6m12-6h-6v6m6-12h-6V3"/></symbol>
 <symbol id="full" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 10V4h7M3 14v6h7m11-6v6h-7m7-10V4h-7"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
 <symbol id="shotgun" viewBox="0 0 40 28"><path d="M1 9h6l3-4h13l2 3h10v2h5v3h-9l-3 2H18l3 6h-7l-2-6H9l-4 7H1l3-9H1zm8 6h3l-2 3H8zM11 2h9v2h-9z"/></symbol>
@@ -1380,7 +1460,7 @@ html:has(#hud[data-rig="4"].unleashed:not([hidden])) #tools button:not(#pauseBtn
  </div>
  </main>
  <div id="difficulty"><span>作战难度</span><button id="difficultyBtn" aria-label="切换难度"><b>‹</b><em id="level">标准</em><b>›</b></button></div>
- <div id="release" aria-hidden="true"><i></i> V 2.19</div>
+ <div id="release" aria-hidden="true"><i></i> V 2.20</div>
 </section>
 <section id="hangar" class="screen" aria-labelledby="bayTitle" hidden>
  <div class="bayShade"></div>
@@ -1426,6 +1506,7 @@ html:has(#hud[data-rig="4"].unleashed:not([hidden])) #tools button:not(#pauseBtn
 </section>
 <dialog id="compareRigs" aria-labelledby="compareHeading" aria-describedby="scaleNote">
  <header><h2 id="compareHeading">机甲对比</h2><span id="scaleNote">五维评级　/　满分 10</span>
+ <button type="button" class="fullToggle" id="dialogFull" title="全屏 (F)" aria-label="全屏"><svg><use href="#full"/></svg></button>
  <button id="compareClose" aria-label="关闭对比"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M5 19 19 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></header>
  <div id="ratingsGrid"></div>
  <p>点选机甲切换出战机体</p>
@@ -1458,10 +1539,11 @@ html:has(#hud[data-rig="4"].unleashed:not([hidden])) #tools button:not(#pauseBtn
  <div id="roomMsg" role="status" hidden></div>
 </section>
 <section id="countIn" class="screen" hidden><div id="goName"></div><strong id="goTick"></strong></section>
+<button type="button" class="fullToggle" aria-keyshortcuts="F" id="fullscreen" title="全屏 (F)" aria-label="全屏"><svg><use href="#full"/></svg></button>
 <div id="tools">
   <button id="guide"><svg><use href="#manual"/></svg><span>操作指南</span></button>
 <button id="audio" title="声音 (M)" aria-label="声音"><svg><use href="#sound"/></svg></button>
-<button id="fullscreen" title="全屏 (F)" aria-label="全屏"><svg><use href="#full"/></svg></button>
+
 <button id="aimMode" hidden aria-keyshortcuts="X" aria-pressed="false" aria-label="自动锁敌，切换为手动瞄准" title="切换为手动瞄准 (X)">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round">
   <path class="autoSight" d="M3 9V5l2-2h4m6 0h4l2 2v4m0 6v4l-2 2h-4m-6 0H5l-2-2v-4M9 11V9a3 3 0 0 1 6 0v2"/><rect class="autoSight" x="7.4" y="10.2" width="9.2" height="7" rx="1" fill="currentColor" stroke="none"/>
@@ -1585,12 +1667,12 @@ html:has(#hud[data-rig="4"].unleashed:not([hidden])) #tools button:not(#pauseBtn
 </div>
 <div id="fail" hidden role="alert"></div>
 <noscript>请在启用 JavaScript 的浏览器中打开游戏。</noscript><script>
-var EclipseViewport=(()=>{var d=Object.defineProperty;var u=Object.getOwnPropertyDescriptor;var m=Object.getOwnPropertyNames;var g=Object.prototype.hasOwnProperty;var x=(t,e)=>{for(var r in e)d(t,r,{get:e[r],enumerable:!0})},w=(t,e,r,o)=>{if(e&&typeof e=="object"||typeof e=="function")for(let i of m(e))!g.call(t,i)&&i!==r&&d(t,i,{get:()=>e[i],enumerable:!(o=u(e,i))||o.enumerable});return t};var v=t=>w(d({},"__esModule",{value:!0}),t);var L={};x(L,{arena:()=>n,gameRect:()=>M,gameX:()=>y,gameY:()=>b});var n={width:innerWidth,height:innerHeight,turned:!1},y=t=>n.turned?t.clientY:t.clientX,b=t=>n.turned?n.height-t.clientX:t.clientY;function M(t){let e=t.getBoundingClientRect();return n.turned?new DOMRect(e.top,n.height-e.right,e.height,e.width):e}var s=document.documentElement,h=matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>0&&(!matchMedia("(hover:hover)").matches||/iPhone|iPad|Android/i.test(navigator.userAgent)),l=document.getElementById("arenaStyle")||document.querySelector("style"),p=l.textContent,c;function E(t){return t.replace(/(min|max)-aspect-ratio:\s*([\d.]+)\s*\/\s*([\d.]+)/g,(e,r,o,i)=>(r==="min"?"max":"min")+"-aspect-ratio:"+i+"/"+o).replace(/\b(width|height|portrait|landscape)\b/g,e=>({width:"height",height:"width",portrait:"landscape",landscape:"portrait"})[e])}function P(){return p.replace(/url\([^)]*\)|@media[^{]+|(?:\d*\.)?\d+v[wh]\b|safe-area-inset-(?:left|right|top|bottom)/g,t=>t.startsWith("url(")?t:t.startsWith("@media")?E(t):t.startsWith("safe-area-")?"safe-area-inset-"+{top:"right",right:"bottom",bottom:"left",left:"top"}[t.split("-").pop()]:"calc("+t.slice(0,-2)+" * var(--arena-v"+t.slice(-1)+"))")+["body{position:fixed;left:0;top:0;width:var(--arena-w);height:var(--arena-h);transform:translateX(var(--arena-h)) rotate(90deg);transform-origin:0 0}","#compareRigs[open]{position:fixed;inset:50% auto auto 50%;margin:0;transform-origin:center;transform:translate(-50%,-50%) rotate(90deg);max-width:calc(var(--arena-w) - var(--margin-x)*2);max-height:calc(var(--arena-h) - var(--margin-y)*2)}"].join(`
-`)}var a;function C(){if(a||matchMedia("(display-mode:fullscreen)").matches)return;a=document.createElement("div"),a.style.cssText="position:absolute;z-index:120;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);display:flex;align-items:center;gap:12px;white-space:nowrap;padding:12px 19px;background:#081421eb;color:#f5f9ff;border:1px solid #ffa45480;border-left:3px solid #ff8426;font-size:15px;letter-spacing:.08em;pointer-events:none;box-shadow:0 5px 30px #0005",a.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true" style="color:#ff8426;width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="10" y="5" width="12" height="22" rx="2.5"/><path d="M15 24h2"/></svg><span>\u6A2A\u63E1\u624B\u673A\u6E38\u73A9</span>',document.body.append(a),matchMedia("(prefers-reduced-motion:reduce)").matches||(a.firstChild.animate([{transform:"rotate(0)"},{transform:"rotate(-90deg)"}],{duration:700,delay:180,fill:"forwards",easing:"ease-in-out"}),a.animate([{opacity:1,offset:0},{opacity:1,offset:.8},{opacity:0,offset:1}],{duration:2200,fill:"forwards"}));let t=()=>a.remove();addEventListener("pointerdown",t,{once:!0,capture:!0}),setTimeout(t,2250)}function f(){let t=Math.max(1,innerWidth),e=Math.max(1,innerHeight),r=h&&e>t,o=r!==n.turned;n.width=r?e:t,n.height=r?t:e,n.turned=r,r&&(s.style.setProperty("--arena-w",e+"px"),s.style.setProperty("--arena-h",t+"px"),s.style.setProperty("--arena-vw",e/100+"px"),s.style.setProperty("--arena-vh",t/100+"px")),o&&(r&&(c??=P()),l.textContent=r?c:p,s.classList.toggle("turned",r),r||a?.remove(),window.dispatchEvent(new Event("arenaturn")))}f();n.turned&&C();addEventListener("resize",f,{capture:!0});h&&document.addEventListener("fullscreenchange",()=>{if(document.fullscreenElement)try{screen.orientation?.lock?.("landscape")?.catch(()=>{})}catch{}});return v(L);})();
+var EclipseViewport=(()=>{var c=Object.defineProperty;var b=Object.getOwnPropertyDescriptor;var E=Object.getOwnPropertyNames;var F=Object.prototype.hasOwnProperty;var P=(e,t)=>{for(var n in t)c(e,n,{get:t[n],enumerable:!0})},M=(e,t,n,s)=>{if(t&&typeof t=="object"||typeof t=="function")for(let i of E(t))!F.call(e,i)&&i!==n&&c(e,i,{get:()=>t[i],enumerable:!(s=b(t,i))||s.enumerable});return e};var T=e=>M(c({},"__esModule",{value:!0}),e);var H={};P(H,{arena:()=>r,gameRect:()=>S,gameX:()=>A,gameY:()=>L});var r={width:innerWidth,height:innerHeight,turned:!1},A=e=>r.turned?e.clientY:e.clientX,L=e=>r.turned?r.height-e.clientX:e.clientY;function S(e){let t=e.getBoundingClientRect();return r.turned?new DOMRect(t.top,r.height-t.right,t.height,t.width):t}var o=document.documentElement,d=matchMedia("(pointer:coarse)").matches||navigator.maxTouchPoints>0&&(!matchMedia("(hover:hover)").matches||/iPhone|iPad|Android/i.test(navigator.userAgent)),g=document.getElementById("arenaStyle")||document.querySelector("style"),v=g.textContent,m;function q(e){return e.replace(/(min|max)-aspect-ratio:\s*([\d.]+)\s*\/\s*([\d.]+)/g,(t,n,s,i)=>(n==="min"?"max":"min")+"-aspect-ratio:"+i+"/"+s).replace(/\b(width|height|portrait|landscape)\b/g,t=>({width:"height",height:"width",portrait:"landscape",landscape:"portrait"})[t])}function k(){return v.replace(/url\([^)]*\)|@media[^{]+|(?:\d*\.)?\d+v[wh]\b|safe-area-inset-(?:left|right|top|bottom)/g,e=>e.startsWith("url(")?e:e.startsWith("@media")?q(e):e.startsWith("safe-area-")?"safe-area-inset-"+{top:"right",right:"bottom",bottom:"left",left:"top"}[e.split("-").pop()]:"calc("+e.slice(0,-2)+" * var(--arena-v"+e.slice(-1)+"))")+["body{position:fixed;left:0;top:0;width:var(--arena-w);height:var(--arena-h);transform:translateX(var(--arena-h)) rotate(90deg);transform-origin:0 0}","#compareRigs[open]{position:fixed;inset:50% auto auto 50%;margin:0;transform-origin:center;transform:translate(-50%,-50%) rotate(90deg);max-width:calc(var(--arena-w) - var(--margin-x)*2);max-height:calc(var(--arena-h) - var(--margin-y)*2)}"].join(`
+`)}var a;function C(){if(a||matchMedia("(display-mode:fullscreen)").matches)return;a=document.createElement("div"),a.style.cssText="position:absolute;z-index:120;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-90deg);display:flex;align-items:center;gap:12px;white-space:nowrap;padding:12px 19px;background:#081421eb;color:#f5f9ff;border:1px solid #ffa45480;border-left:3px solid #ff8426;font-size:15px;letter-spacing:.08em;pointer-events:none;box-shadow:0 5px 30px #0005",a.innerHTML='<svg viewBox="0 0 32 32" aria-hidden="true" style="color:#ff8426;width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><rect x="10" y="5" width="12" height="22" rx="2.5"/><path d="M15 24h2"/></svg><span>\u6A2A\u63E1\u624B\u673A\u6E38\u73A9</span>',document.body.append(a),matchMedia("(prefers-reduced-motion:reduce)").matches||(a.firstChild.animate([{transform:"rotate(0)"},{transform:"rotate(-90deg)"}],{duration:700,delay:180,fill:"forwards",easing:"ease-in-out"}),a.animate([{opacity:1,offset:0},{opacity:1,offset:.8},{opacity:0,offset:1}],{duration:2200,fill:"forwards"}));let e=()=>a.remove();addEventListener("pointerdown",e,{once:!0,capture:!0}),setTimeout(e,2250)}function u(){let e=Math.max(1,innerWidth),t=Math.max(1,innerHeight),n=d&&t>e,s=n!==r.turned;r.width=n?t:e,r.height=n?e:t,r.turned=n,n&&(o.style.setProperty("--arena-w",t+"px"),o.style.setProperty("--arena-h",e+"px"),o.style.setProperty("--arena-vw",t/100+"px"),o.style.setProperty("--arena-vh",e/100+"px")),s&&(n&&(m??=k()),g.textContent=n?m:v,o.classList.toggle("turned",n),n||a?.remove(),window.dispatchEvent(new Event("arenaturn")))}u();r.turned&&C();addEventListener("resize",u,{capture:!0});d&&document.addEventListener("fullscreenchange",()=>{if(document.fullscreenElement)try{screen.orientation?.lock?.("landscape")?.catch(()=>{})}catch{}});o.classList.toggle("touchViewport",d);var x=[...document.querySelectorAll(".fullToggle")],w=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),R=()=>navigator.standalone||matchMedia("(display-mode: standalone)").matches,h,l=document.createElement("div");l.id="fullTip";l.setAttribute("role","status");function p(e){(document.querySelector("#compareRigs[open]")||document.body).append(l);let n=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1;l.textContent=e||(R()?"\u5F53\u524D\u5DF2\u4ECE\u4E3B\u5C4F\u5E55\u5168\u5C4F\u6253\u5F00":n?"\u6D4F\u89C8\u5668\u4E0D\u652F\u6301\u7F51\u9875\u5168\u5C4F\u3002\u8BF7\u7528 Safari \u6253\u5F00\uFF0C\u70B9\u300C\u5206\u4EAB\u300D\u2192\u300C\u6DFB\u52A0\u5230\u4E3B\u5C4F\u5E55\u300D\uFF0C\u518D\u4ECE\u4E3B\u5C4F\u5E55\u542F\u52A8\u3002":"\u6B64\u6D4F\u89C8\u5668\u4E0D\u652F\u6301\u7F51\u9875\u5168\u5C4F\uFF0C\u8BF7\u5728\u7CFB\u7EDF\u6D4F\u89C8\u5668\u4E2D\u6253\u5F00\u6E38\u620F\u3002"),clearTimeout(h),h=setTimeout(()=>l.remove(),4100)}function f(){let e=w(),t=e?"\u9000\u51FA\u5168\u5C4F":"\u5168\u5C4F";for(let n of x)n.title=t+" (F)",n.setAttribute("aria-label",t),n.setAttribute("aria-pressed",String(e)),n.querySelector("use").setAttribute("href",e?"#unfull":"#full");l.remove()}async function y(){let e=w(),t=e?document.exitFullscreen||document.webkitExitFullscreen:o.requestFullscreen||o.webkitRequestFullscreen;if(!t||!e&&(document.fullscreenEnabled??document.webkitFullscreenEnabled)===!1)return p();try{await t.call(e?document:o),f(),requestAnimationFrame(u)}catch{p(e?"\u8BF7\u901A\u8FC7\u7CFB\u7EDF\u8FD4\u56DE\u952E\u9000\u51FA\u5168\u5C4F":"\u6D4F\u89C8\u5668\u672A\u5141\u8BB8\u5168\u5C4F\uFF0C\u8BF7\u5728\u7CFB\u7EDF\u6D4F\u89C8\u5668\u4E2D\u6253\u5F00\u540E\u91CD\u8BD5\u3002")}}for(let e of x)e.addEventListener("click",t=>{t.preventDefault(),t.stopPropagation(),e.blur(),y()});for(let e of["fullscreenchange","webkitfullscreenchange"])document.addEventListener(e,f);document.addEventListener("keydown",e=>{e.code!=="KeyF"||e.ctrlKey||e.altKey||e.metaKey||e.target.closest?.("input,textarea,[contenteditable]")||(e.preventDefault(),e.stopImmediatePropagation(),e.repeat||y())},!0);f();return T(H);})();
 
 (function startGame(attempt){
  const script=document.createElement("script")
- script.src="./game-v219.js?cn=1"+(attempt?"&retry="+attempt:"")
+ script.src="./game-v220.js?cn=1"+(attempt?"&retry="+attempt:"")
  script.onerror=function(){
    const step=document.getElementById("step")
    if(attempt<2){
