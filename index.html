@@ -7,7 +7,7 @@
  <meta name="description" content="创建双人房间，一起挑战赫利俄斯或进行机甲对决。支持单人出击与五台机甲。在机甲选择界面对比五台机甲的火力、机动、防护、控制与爆发。支持自动锁敌和手动瞄准切换、手机触控和360度自由视角。">
  <meta name="robots" content="noindex,nofollow">
  <link rel="preload" as="image" href="./cover-v19.webp">
- <link rel="preload" as="script" href="./game-v220.js?cn=1">
+ <link rel="preload" as="script" href="./game-v221.js?cn=1">
  <link rel="preload" as="image" crossorigin="anonymous" href="./sky.webp">
  <link rel="preload" as="image" crossorigin="anonymous" href="./deck.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff5625' d='M0 9h48L33 23H12zm14 20h34L33 43H26zm18 19 29-29v18L40 57z'/%3E%3C/svg%3E">
@@ -1380,6 +1380,9 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
 .touchViewport #hud.touchDeck #weapons button{overflow:visible}
 .touchViewport #hud.touchDeck.unleashed #weapons button::after,
 .touchViewport #hud.touchDeck.unleashed #transformBtn::after{pointer-events:none}
+
+/* Four-digit codes stay legible at arm's length. */
+#roomCode,#pinEntry{letter-spacing:.2em;font-variant-numeric:tabular-nums}
 </style>
 </head><body>
 <svg width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -1460,7 +1463,7 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
  </div>
  </main>
  <div id="difficulty"><span>作战难度</span><button id="difficultyBtn" aria-label="切换难度"><b>‹</b><em id="level">标准</em><b>›</b></button></div>
- <div id="release" aria-hidden="true"><i></i> V 2.20</div>
+ <div id="release" aria-hidden="true"><i></i> V 2.21</div>
 </section>
 <section id="hangar" class="screen" aria-labelledby="bayTitle" hidden>
  <div class="bayShade"></div>
@@ -1519,16 +1522,16 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
    <small class="netCaption">创建房间　/　选择作战模式</small>
    <button id="makeCoop" class="modeOpt"><svg viewBox="0 0 48 48"><path d="M24 3 42 10V24L35 36 24 44 13 36 6 24V10Z M24 11V35 M13 23H35"/><path d="M14 16 24 11 34 16"/></svg><span><strong>协同讨伐 <i>CO-OP</i></strong><small>合力击败赫利俄斯，存活 6 秒救回队友</small></span><svg><use href="#next"/></svg></button>
    <button id="makeDuel" class="modeOpt"><svg viewBox="0 0 48 48"><path d="M6 5 15 8 38 33 33 38 8 15Z M28 41 41 28 M36 36 43 43 M28 14 34 8 42 5 39 15 33 20 M14 27 9 32 15 38 21 31 M8 28 20 41 M12 36 5 43"/></svg><span><strong>机甲对决 <i>1 VS 1</i></strong><small>与朋友单挑，率先击毁对方机甲获胜</small></span><svg><use href="#next"/></svg></button>
-   <button class="netGo" id="joinByCode">输入登录码加入 <svg><use href="#next"/></svg></button>
+   <button class="netGo" id="joinByCode">输入配对码加入 <svg><use href="#next"/></svg></button>
   </div>
   <div id="roomJoin" class="netPage" hidden>
-   <small class="netCaption">加入房间　/　输入 8 位登录码</small>
+   <small class="netCaption">加入房间　/　输入 4 位配对码</small>
    <div class="numberBar"><output id="pinEntry" aria-live="polite"></output><button id="eraseCode" aria-label="删除一位"><svg viewBox="0 0 24 24"><path d="M9 5H22V19H9L2 12Z M12 9 18 15 M18 9 12 15" stroke="currentColor" stroke-width="1.7" fill="none"/></svg></button></div>
    <div id="pinKeys"></div>
    <button id="joinNow" class="netGo">加入房间 <svg><use href="#next"/></svg></button>
   </div>
   <div id="roomWait" class="netPage" hidden>
-   <small class="netCaption"><strong id="linkTitle"></strong>　/　房间登录码</small>
+   <small class="netCaption"><strong id="linkTitle"></strong>　/　配对码</small>
    <div class="numberBar"><strong id="roomCode"></strong><button id="copyCode">复制码</button><button id="invite">复制邀请</button></div>
    <div id="roomSeats"><span id="selfSeat"></span><i>◈</i><span id="peerSeat"></span></div>
    <small id="linkMeta"></small>
@@ -1672,7 +1675,7 @@ var EclipseViewport=(()=>{var c=Object.defineProperty;var b=Object.getOwnPropert
 
 (function startGame(attempt){
  const script=document.createElement("script")
- script.src="./game-v220.js?cn=1"+(attempt?"&retry="+attempt:"")
+ script.src="./game-v221.js?cn=1"+(attempt?"&retry="+attempt:"")
  script.onerror=function(){
    const step=document.getElementById("step")
    if(attempt<2){
