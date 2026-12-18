@@ -3,11 +3,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>蚀日重装 · 十一机出击</title>
- <meta name="description" content="创建双人房间，一起挑战赫利俄斯或进行机甲对决。支持单人出击与十一台机甲。在机甲选择界面对比十一台机甲的火力、机动、防护、控制与爆发。支持自动锁敌和手动瞄准切换、手机触控和360度自由视角。">
+<title>蚀日重装 · 凌霄机群</title>
+ <meta name="description" content="创建双人房间，一起挑战赫利俄斯或进行机甲对决。支持单人出击与十六台机甲。在机甲选择界面对比十六台机甲的火力、机动、防护、控制与爆发。支持自动锁敌和手动瞄准切换、手机触控和360度自由视角。">
  <meta name="robots" content="noindex,nofollow">
  <link rel="preload" as="image" href="./cover-v19.webp">
- <link rel="preload" as="script" href="./game-v224.js?cn=1">
+ <link rel="preload" as="script" href="./game-v225.js?cn=1">
  <link rel="preload" as="image" crossorigin="anonymous" href="./sky.webp">
  <link rel="preload" as="image" crossorigin="anonymous" href="./deck.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff5625' d='M0 9h48L33 23H12zm14 20h34L33 43H26zm18 19 29-29v18L40 57z'/%3E%3C/svg%3E">
@@ -1441,6 +1441,22 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
  content:"曙光";grid-row:2;color:#ffe1ab;border-color:#ffa748;
  background:linear-gradient(#422c1de8,#161b27ed)
 }
+#hangar #roster button:nth-child(n+12),#linkPilots button:nth-child(n+12),#ratingsGrid button:nth-child(n+12){grid-column:span 6}
+.skyLabel{
+ grid-column:1;grid-row:3;display:grid;place-content:center;writing-mode:vertical-rl;
+ letter-spacing:.16em;font-weight:800;font-size:max(.9em,10px);
+ color:#bceffa;background:linear-gradient(#103c51ee,#101d32ed);border-left:2px solid #6dddfd
+}
+#ratingsGrid .miniPlot{height:min(13vw,19vh,176px)}
+#linkPilots button{height:clamp(33px,8.1vh,54px)}
+@media (max-height:620px){
+ #hangar #roster button{flex-direction:row;min-height:2.58em;gap:.32em;padding:.13em .04em}
+ #hangar #roster button svg{width:1.44em;height:1.23em}
+ #hangar #roster button span{font-size:.98em}
+ #linkPilots button{height:clamp(29px,8.4vh,44px);flex-direction:row;gap:.33em}
+ #ratingsGrid .miniPlot{height:min(13vw,17vh)}
+ #ratingsGrid .ratingTitle{padding:.12em .28em}
+}
 </style>
 </head><body>
 <svg width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -1477,6 +1493,11 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
 <symbol id="crest7" viewBox="0 0 48 36"><g fill="none" stroke="currentColor" stroke-width="3.6"><circle cx="24" cy="18" r="14"/><ellipse cx="24" cy="18" rx="22" ry="7" transform="rotate(-24 24 18)"/></g><circle cx="24" cy="18" r="4"/></symbol>
 <symbol id="crest8" viewBox="0 0 48 36"><path d="M0 2l17 8 2 9L7 14zm5 16 13 5 3 9-11-6zm43-16-17 8-2 9 12-5zm-5 16-13 5-3 9 11-6zM24 3l4 8-4 19-4-19z"/></symbol>
 <symbol id="crest9" viewBox="0 0 48 36"><path d="M4 7h8v11H4zm10-4h8v15h-8zm10-2h8v17h-8zm10 5h8v12h-8zM5 20h37l-8 14H14z"/></symbol>
+<symbol id="crest11" viewBox="0 0 48 36"><path d="M24 0l5 14 18-9-5 10-14 9-4 12-4-12-14-9-5-10 18 9zM9 21l9 6 1 6-8-7zm30 0-9 6-1 6 8-7z"/></symbol>
+<symbol id="crest12" viewBox="0 0 48 36"><path fill-rule="evenodd" d="M1 17a10 10 0 1 0 20 0 10 10 0 1 0-20 0m5 0a5 5 0 1 0 10 0 5 5 0 1 0-10 0m21 0a10 10 0 1 0 20 0 10 10 0 1 0-20 0m5 0a5 5 0 1 0 10 0 5 5 0 1 0-10 0M24 0l5 6-5 7-5-7zm0 21 5 7-5 8-5-8z"/></symbol>
+<symbol id="crest13" viewBox="0 0 48 36"><path d="M2 2l17 9-5 7-9-9zm44 0L31 20l1-8zM19 23 2 34l10-13zm12-2 15 13-19-7zM24 1h10L24 15h7L16 35l5-15h-6z"/></symbol>
+<symbol id="crest14" viewBox="0 0 48 36"><path d="M23 1 4 15l1 11 13-4 6 13 6-13 13 4 1-11L25 1v10l6 6H17l6-6zM2 5l11-2-11 9zm44 0L35 3l11 9z"/></symbol>
+<symbol id="crest15" viewBox="0 0 48 36"><path fill-rule="evenodd" d="M13 18a11 11 0 1 0 22 0 11 11 0 1 0-22 0m5 0a6 6 0 1 0 12 0 6 6 0 1 0-12 0M24 0l5 5H19zM7 2l11 4-6 5zm34 0L30 6l6 5zM0 11l11 3-1 5zm48 0-11 3 1 5zM3 24l9-3 3 5zm42 0-9-3-3 5zM19 30h10l-5 6z"/></symbol>
 <symbol id="crest10" viewBox="0 0 48 36"><path d="M7 1h34L30 17v2l11 16H7l11-16v-2zm11 6 6 9 6-9zm6 14-6 9h12z" fill-rule="evenodd"/></symbol>
 <symbol id="crest4" viewBox="0 0 48 36">
  <path fill-rule="evenodd" d="M12 9C11 1 23-2 28 4C30 7 31 10 35 15C44 30 35 35 23 35C10 35 4 28 11 18Q15 12 12 9ZM17 6a3.4 3.4 0 1 0 6.8 0A3.4 3.4 0 1 0 17 6ZM11 11H20V9.5H11ZM10 25C12 16 21 13 26 22L18 25L19 28L29 24L32 19Q34 24 30 26Q19 36 10 28Z"/>
@@ -1527,7 +1548,7 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
  </div>
  </main>
  <div id="difficulty"><span>作战难度</span><button id="difficultyBtn" aria-label="切换难度"><b>‹</b><em id="level">标准</em><b>›</b></button></div>
- <div id="release" aria-hidden="true"><i></i> V 2.24</div>
+ <div id="release" aria-hidden="true"><i></i> V 2.25</div>
 </section>
 <section id="hangar" class="screen" aria-labelledby="bayTitle" hidden>
  <div class="bayShade"></div>
@@ -1704,7 +1725,7 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
   <p class="pilotTips" id="manualAction"></p>
   <p>点右上角「自动」或按 X 切换手动瞄准。准星靠近敌机会减速跟随，按住开火可辅助对准，快速划开即可脱离。左摇杆控制移动和位移方向，右半屏轻点普攻，长按连射，按住后滑动跟枪。直接滑动只转视角，双指或滚轮缩放。副武器和技能点对应按钮释放。僚机自主攻击。</p>
   <p class="accent" id="manualTips"></p>
-  <p class="kbdHelp">WASD 或方向键移动　左键 / J 连射　右键 / Q / K 副武器　空格 / Shift 沿移动方向机动　T 特殊功能　E 大招<br>中键按住转向，轻点回正。手动瞄准时拖动左键跟枪，按 Tab 锁定鼠标后可直接转向，再按一次释放。</p>
+  <p class="kbdHelp">WASD 或方向键移动　左键 / J 连射　右键 / Q / K 副武器　空格 / Shift 沿移动方向机动　T 特殊功能　R / C 飞行升降　E 大招<br>中键按住转向，轻点回正。手动瞄准时拖动左键跟枪，按 Tab 锁定鼠标后可直接转向，再按一次释放。</p>
  </div>
  <div id="results" hidden>
    <div id="rank"></div>
@@ -1739,7 +1760,7 @@ var EclipseViewport=(()=>{var c=Object.defineProperty;var b=Object.getOwnPropert
 
 (function startGame(attempt){
  const script=document.createElement("script")
- script.src="./game-v224.js?cn=1"+(attempt?"&retry="+attempt:"")
+ script.src="./game-v225.js?cn=1"+(attempt?"&retry="+attempt:"")
  script.onerror=function(){
    const step=document.getElementById("step")
    if(attempt<2){
