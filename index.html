@@ -7,7 +7,7 @@
  <meta name="description" content="创建双人房间，一起挑战赫利俄斯或进行机甲对决。支持单人出击与十一台机甲。在机甲选择界面对比十一台机甲的火力、机动、防护、控制与爆发。支持自动锁敌和手动瞄准切换、手机触控和360度自由视角。">
  <meta name="robots" content="noindex,nofollow">
  <link rel="preload" as="image" href="./cover-v19.webp">
- <link rel="preload" as="script" href="./game-v222.js?cn=1">
+ <link rel="preload" as="script" href="./game-v223.js?cn=1">
  <link rel="preload" as="image" crossorigin="anonymous" href="./sky.webp">
  <link rel="preload" as="image" crossorigin="anonymous" href="./deck.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff5625' d='M0 9h48L33 23H12zm14 20h34L33 43H26zm18 19 29-29v18L40 57z'/%3E%3C/svg%3E">
@@ -1423,6 +1423,24 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
  #ratingsGrid .ratingTitle b{white-space:nowrap}
  #ratingsGrid .ratingTitle svg{width:1.56em}
 }
+/* One line per family, with equally sized hit areas within each line. */
+#hangar #roster,#linkPilots,#ratingsGrid{
+ grid-template-columns:1.68em repeat(30,minmax(0,1fr));column-gap:0
+}
+#hangar #roster button,#linkPilots button,#ratingsGrid button{
+ grid-column:span 5;min-width:0;margin-inline-start:clamp(2px,.36vw,6px)
+}
+#hangar #roster button:nth-child(-n+5),#linkPilots button:nth-child(-n+5),#ratingsGrid button:nth-child(-n+5){grid-column:span 6}
+:is(#roster,#linkPilots,#ratingsGrid)::before,:is(#roster,#linkPilots,#ratingsGrid)::after{
+ grid-column:1;display:grid;place-content:center;writing-mode:vertical-rl;
+ letter-spacing:.16em;font-weight:800;font-size:max(.9em,10px);
+ color:#bfd1e3;background:#18283ada;border-left:2px solid #738aa5;
+ content:"初代";grid-row:1
+}
+:is(#roster,#linkPilots,#ratingsGrid)::after{
+ content:"曙光";grid-row:2;color:#ffe1ab;border-color:#ffa748;
+ background:linear-gradient(#422c1de8,#161b27ed)
+}
 </style>
 </head><body>
 <svg width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -1509,7 +1527,7 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
  </div>
  </main>
  <div id="difficulty"><span>作战难度</span><button id="difficultyBtn" aria-label="切换难度"><b>‹</b><em id="level">标准</em><b>›</b></button></div>
- <div id="release" aria-hidden="true"><i></i> V 2.22</div>
+ <div id="release" aria-hidden="true"><i></i> V 2.23</div>
 </section>
 <section id="hangar" class="screen" aria-labelledby="bayTitle" hidden>
  <div class="bayShade"></div>
@@ -1721,7 +1739,7 @@ var EclipseViewport=(()=>{var c=Object.defineProperty;var b=Object.getOwnPropert
 
 (function startGame(attempt){
  const script=document.createElement("script")
- script.src="./game-v222.js?cn=1"+(attempt?"&retry="+attempt:"")
+ script.src="./game-v223.js?cn=1"+(attempt?"&retry="+attempt:"")
  script.onerror=function(){
    const step=document.getElementById("step")
    if(attempt<2){
