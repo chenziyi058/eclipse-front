@@ -7,7 +7,7 @@
  <meta name="description" content="创建双人房间，一起挑战赫利俄斯或进行机甲对决。支持单人出击与十六台机甲。在机甲选择界面对比十六台机甲的火力、机动、防护、控制与爆发。支持自动锁敌和手动瞄准切换、手机触控和360度自由视角。">
  <meta name="robots" content="noindex,nofollow">
  <link rel="preload" as="image" href="./cover-v19.webp">
- <link rel="preload" as="script" href="./game-v225.js?cn=1">
+ <link rel="preload" as="script" href="./game-v226.js?cn=1">
  <link rel="preload" as="image" crossorigin="anonymous" href="./sky.webp">
  <link rel="preload" as="image" crossorigin="anonymous" href="./deck.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff5625' d='M0 9h48L33 23H12zm14 20h34L33 43H26zm18 19 29-29v18L40 57z'/%3E%3C/svg%3E">
@@ -1329,7 +1329,7 @@ html:has(#compareRigs[open]) #fullscreen{visibility:hidden}
 html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;--toolGap:5px}
 .touchViewport #tools{gap:var(--toolGap)}
 .touchViewport #tools button{height:var(--toolSize);padding-block:0}
-.touchViewport #tools button:not(#guide,#aimMode,#recenter){width:var(--toolSize)}
+.touchViewport #tools button:not(#guide,#aimMode,#recenter,#quality){width:var(--toolSize)}
 .touchViewport #home main{transform-origin:left center;scale:.925}
 .touchViewport #home #brand,.touchViewport #difficulty{scale:.94;transform-origin:left center}
 .touchViewport #hangar #chooser{scale:.94;transform-origin:left center}
@@ -1457,6 +1457,33 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
  #ratingsGrid .miniPlot{height:min(13vw,17vh)}
  #ratingsGrid .ratingTitle{padding:.12em .28em}
 }
+#tools #quality,#modal .qualitySwitch{
+ display:flex;align-items:center;justify-content:center;gap:.43em;width:auto;white-space:nowrap;
+ height:var(--toolSize);padding:0 .72em;border:1px solid #9bcde975;background:#06101de6;
+ font-size:clamp(12px,1.04vw,18px);font-weight:700;line-height:1;color:#e4f5ff
+}
+.qualitySwitch b,.qualitySwitch svg{color:#83e9fb}
+.qualitySwitch svg{width:1.29em;height:1.22em;pointer-events:none}
+.qualitySwitch[aria-pressed=true] :is(b,svg){color:#ffd28a}
+#tools #quality[aria-pressed=true],#modal .qualitySwitch[aria-pressed=true]{border-color:#f9b75d;background:#281910ee}
+#modal .qualitySwitch,#qualityTip{position:absolute;z-index:15;right:calc(var(--corner) + var(--toolSize) + var(--toolGap));top:max(4.7%,calc(var(--top) + 6px))}
+#qualityTip{pointer-events:none;z-index:111;top:calc(max(4.7%,var(--top)) + var(--toolSize) + 10px);font-size:clamp(12px,1vw,17px);padding:.55em .88em;background:#051322ed;border-left:2px solid #78ecff}
+#tools:has(#aimMode:not([hidden])) #quality{font-size:clamp(11px,1vw,15px);padding:0 .4em}
+#tools:has(#aimMode:not([hidden])) #quality :is(svg,span){display:none}
+@media (max-width:950px){
+ #tools #quality,#modal .qualitySwitch{padding:0 .48em;gap:.33em}
+ #tools #quality svg,#modal .qualitySwitch svg{display:none}
+ #tools:has(#aimMode:not([hidden])) #quality{width:var(--toolSize);padding:0}
+}
+@media (max-width:760px){
+ #modal .qualitySwitch{top:max(4.7%,calc(var(--top) + 6px))}
+}
+
+#tools:has(#aimMode:not([hidden])) #quality.lower{
+ position:absolute;top:calc(100% + var(--toolGap));right:calc(-1 * (var(--toolSize) + var(--toolGap)));
+ width:var(--toolSize);padding:0
+}
+#tools:has(#aimMode:not([hidden])) #quality{width:var(--toolSize);min-width:var(--toolSize);padding:0}
 </style>
 </head><body>
 <svg width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -1548,7 +1575,7 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
  </div>
  </main>
  <div id="difficulty"><span>作战难度</span><button id="difficultyBtn" aria-label="切换难度"><b>‹</b><em id="level">标准</em><b>›</b></button></div>
- <div id="release" aria-hidden="true"><i></i> V 2.25</div>
+ <div id="release" aria-hidden="true"><i></i> V 2.26</div>
 </section>
 <section id="hangar" class="screen" aria-labelledby="bayTitle" hidden>
  <div class="bayShade"></div>
@@ -1630,6 +1657,7 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
 <button type="button" class="fullToggle" aria-keyshortcuts="F" id="fullscreen" title="全屏 (F)" aria-label="全屏"><svg><use href="#full"/></svg></button>
 <div id="tools">
   <button id="guide"><svg><use href="#manual"/></svg><span>操作指南</span></button>
+<button id="quality" type="button" class="qualitySwitch" aria-keyshortcuts="G"><svg viewBox="0 0 28 24" fill="none" aria-hidden="true"><path d="M2 8 14 2l12 6-12 6L2 8Zm0 5 12 6 12-6M2 18l12 5 12-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>画质</span><b>精致</b></button>
 <button id="audio" title="声音 (M)" aria-label="声音"><svg><use href="#sound"/></svg></button>
 
 <button id="aimMode" hidden aria-keyshortcuts="X" aria-pressed="false" aria-label="自动锁敌，切换为手动瞄准" title="切换为手动瞄准 (X)">
@@ -1717,7 +1745,9 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
  </div>
  <div id="cinema" hidden><div id="cineTitle"></div><div id="cineSub"></div></div>
 </section>
+<div id="qualityTip" role="status" hidden></div>
 <section id="modal" class="screen" hidden>
+ <button type="button" class="qualitySwitch" aria-keyshortcuts="G"><svg viewBox="0 0 28 24" fill="none" aria-hidden="true"><path d="M2 8 14 2l12 6-12 6L2 8Zm0 5 12 6 12-6M2 18l12 5 12-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>画质</span><b>精致</b></button>
  <article>
  <small id="eyebrow">FIELD MANUAL</small>
  <h2 id="heading">操作指南</h2>
@@ -1760,7 +1790,7 @@ var EclipseViewport=(()=>{var c=Object.defineProperty;var b=Object.getOwnPropert
 
 (function startGame(attempt){
  const script=document.createElement("script")
- script.src="./game-v225.js?cn=1"+(attempt?"&retry="+attempt:"")
+ script.src="./game-v226.js?cn=1"+(attempt?"&retry="+attempt:"")
  script.onerror=function(){
    const step=document.getElementById("step")
    if(attempt<2){
