@@ -7,7 +7,7 @@
  <meta name="description" content="创建双人房间，一起挑战赫利俄斯或进行机甲对决。支持单人出击与十六台机甲。在机甲选择界面对比十六台机甲的火力、机动、防护、控制与爆发。支持自动锁敌和手动瞄准切换、手机触控和360度自由视角。">
  <meta name="robots" content="noindex,nofollow">
  <link rel="preload" as="image" href="./cover-v19.webp">
- <link rel="preload" as="script" href="./game-v227.js?cn=1">
+ <link rel="preload" as="script" href="./game-v228.js?cn=1">
  <link rel="preload" as="image" crossorigin="anonymous" href="./sky.webp">
  <link rel="preload" as="image" crossorigin="anonymous" href="./deck.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff5625' d='M0 9h48L33 23H12zm14 20h34L33 43H26zm18 19 29-29v18L40 57z'/%3E%3C/svg%3E">
@@ -1490,7 +1490,7 @@ html.touchViewport{--corner:max(2.6vw,calc(var(--right) + 7px));--toolSize:36px;
 .padMode .padFocus{outline:2px solid white!important;outline-offset:-3px!important;box-shadow:inset 0 0 0 5px #118ab2,inset 0 0 25px #69e0ff55,0 0 15px #51d5ff80!important;z-index:2}
 .padMode #home #release{font-size:0}
 .padMode #home #release i{display:none}
-.padMode #release:after{content:'XBOX    /    A 确认　 Y 指南';font:700 clamp(11px,1.03vw,17px) OX,sans-serif;letter-spacing:.045em;color:#eefaff;text-shadow:0 1px 4px #000}
+.padMode #release:after{content:'A 确认　 X 首领　 Y 指南';font:700 clamp(11px,1.03vw,17px) OX,sans-serif;letter-spacing:.045em;color:#eefaff;text-shadow:0 1px 4px #000}
 .padMode .padBay{display:inline-block;color:#d7eaff;font-size:clamp(11px,1vw,16px);white-space:nowrap;letter-spacing:.04em}
 .padBay b,#padGuide strong{color:#85ecff}
 .padMode .padOnly,.padMode .padHelp{display:block}
@@ -1529,6 +1529,16 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
 .padMode #opConfirm:not(:disabled):before{content:'Y';font:700 1em OX,sans-serif;border:1px solid currentColor;border-radius:50%;padding:.1em .38em;margin-right:.42em}
 .padMode #photoTip{font-size:0}
 .padMode #photoTip:after{content:'RS 旋转　 LT / RT 缩放　 X 切换　 Y 隐藏　 B 返回';font:700 clamp(10px,1vw,16px) OX,sans-serif}
+#home #difficulty .bossChoice,#bayTop .bossChoice{
+ --accent:#ff995b;display:inline-flex;gap:.52em;padding:.44em .71em;letter-spacing:.05em;border:1px solid color-mix(in srgb,var(--accent) 63%,transparent);background:linear-gradient(110deg,#080f1df5,#10182bdf);color:white;min-height:34px;font:700 clamp(12px,1.01vw,17px) OX,sans-serif}
+#home #difficulty .bossChoice.nyx,#bayTop .bossChoice.nyx{--accent:#b9afff}
+#home #difficulty .bossChoice b,#bayTop .bossChoice b{font:inherit;color:#fff}
+.bossChoice svg{width:1.6em;height:1.18em;fill:var(--accent)}
+.bossChoice small,#coopTarget{color:var(--accent,#b7d9ff);font-style:normal}
+.bossChoice i{font:700 1.4em/.8 OX;color:var(--accent)}
+#bayTop .bossChoice{margin-left:.4em}
+@media(max-width:910px){#bayTop .bossChoice small,.padMode #bayTitle{display:none}}
+@media(max-width:720px){#difficulty>span,#bayTop .bossChoice svg,.padMode .padBay,#home #difficulty .bossChoice small{display:none}}
 </style>
 </head><body>
 <svg width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -1619,14 +1629,14 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
   <button class="secondary" id="online"><svg viewBox="0 0 28 24" aria-hidden="true" stroke="currentColor" stroke-width="1.86" fill="none" style="fill:none"><circle cx="10" cy="7" r="4"/><path d="M2 21v-3q1-5 8-5t8 5v3M18 3a4 4 0 0 1 0 8m2 3q5 0 6 5v2"/></svg><span>双人联机</span></button>
  </div>
  </main>
- <div id="difficulty"><span>作战难度</span><button id="difficultyBtn" aria-label="切换难度"><b>‹</b><em id="level">标准</em><b>›</b></button></div>
- <div id="release" aria-hidden="true"><i></i> V 2.27</div>
+ <div id="difficulty"><span>作战难度</span><button id="difficultyBtn" aria-label="切换难度"><b>‹</b><em id="level">标准</em><b>›</b></button><button class="bossChoice" aria-label="切换首领" id="chooseBoss"><svg viewBox="0 0 32 22"><path d="M1 2l12 5 3 6 3-6 12-5-5 8-6 3-4 8-4-8-6-3z"/></svg><small>首领</small><b>夜枭</b><i>›</i></button></div>
+ <div id="release" aria-hidden="true"><i></i> V 2.28</div>
 </section>
 <section id="hangar" class="screen" aria-labelledby="bayTitle" hidden>
  <div class="bayShade"></div>
  <header id="bayTop">
   <button id="toTitle" aria-label="返回首页" title="返回首页 (Esc)"><svg viewBox="0 0 24 24" fill="none"><path fill="none" stroke="currentColor" stroke-width="2" d="m11 4-8 8 8 8M4 12h17"/></svg></button>
-  <h2 id="bayTitle">机甲选择</h2><span class="padBay">← → 选机　<b>A</b> 出击　<b>X</b> 试射　<b>Y</b> 对比</span>
+  <h2 id="bayTitle">机甲选择</h2><button class="bossChoice" aria-label="切换首领" id="bayBoss"><svg viewBox="0 0 32 22"><path d="M1 2l12 5 3 6 3-6 12-5-5 8-6 3-4 8-4-8-6-3z"/></svg><small>首领</small><b>夜枭</b><i>›</i></button><span class="padBay">← → 选机　<b>A</b> 出击　<b>X</b> 试射　<b>Y</b> 对比</span>
  </header>
  <div id="pilotView" aria-hidden="true">
   <div class="bayTicks"></div><div class="bayTicks"></div>
@@ -1677,7 +1687,7 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
   <header><button id="roomBack" aria-label="返回"><svg><use href="#next"/></svg></button><b>双人联机</b><span>LINK / 02</span></header>
   <div id="roomPick" class="netPage">
    <small class="netCaption">创建房间　/　选择作战模式</small>
-   <button id="makeCoop" class="modeOpt"><svg viewBox="0 0 48 48"><path d="M24 3 42 10V24L35 36 24 44 13 36 6 24V10Z M24 11V35 M13 23H35"/><path d="M14 16 24 11 34 16"/></svg><span><strong>协同讨伐 <i>CO-OP</i></strong><small>合力击败赫利俄斯，存活 6 秒救回队友</small></span><svg><use href="#next"/></svg></button>
+   <button id="makeCoop" class="modeOpt"><svg viewBox="0 0 48 48"><path d="M24 3 42 10V24L35 36 24 44 13 36 6 24V10Z M24 11V35 M13 23H35"/><path d="M14 16 24 11 34 16"/></svg><span><strong>协同讨伐 <i>CO-OP</i></strong><small><em id="coopTarget">夜枭</em>　存活 6 秒救回队友</small></span><svg><use href="#next"/></svg></button>
    <button id="makeDuel" class="modeOpt"><svg viewBox="0 0 48 48"><path d="M6 5 15 8 38 33 33 38 8 15Z M28 41 41 28 M36 36 43 43 M28 14 34 8 42 5 39 15 33 20 M14 27 9 32 15 38 21 31 M8 28 20 41 M12 36 5 43"/></svg><span><strong>机甲对决 <i>1 VS 1</i></strong><small>与朋友单挑，率先击毁对方机甲获胜</small></span><svg><use href="#next"/></svg></button>
    <button class="netGo" id="joinByCode">输入配对码加入 <svg><use href="#next"/></svg></button>
   </div>
@@ -1844,7 +1854,7 @@ var EclipseViewport=(()=>{var c=Object.defineProperty;var b=Object.getOwnPropert
 
 (function startGame(attempt){
  const script=document.createElement("script")
- script.src="./game-v227.js?cn=1"+(attempt?"&retry="+attempt:"")
+ script.src="./game-v228.js?cn=1"+(attempt?"&retry="+attempt:"")
  script.onerror=function(){
    const step=document.getElementById("step")
    if(attempt<2){
