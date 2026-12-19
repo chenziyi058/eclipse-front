@@ -7,7 +7,7 @@
  <meta name="description" content="创建双人房间，在天渊环庭迎战夜枭，挑战赫利俄斯或进行机甲对决。支持单人出击与十六台机甲。在机甲选择界面对比十六台机甲的火力、机动、防护、控制与爆发。支持自动锁敌和手动瞄准切换、手机触控和360度自由视角。">
  <meta name="robots" content="noindex,nofollow">
  <link rel="preload" as="image" href="./cover-v19.webp">
- <link rel="preload" as="script" href="./game-v231.js?cn=1">
+ <link rel="preload" as="script" href="./game-v232.js?cn=1">
  <link rel="preload" as="image" crossorigin="anonymous" href="./sky.webp">
  <link rel="preload" as="image" crossorigin="anonymous" href="./deck.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff5625' d='M0 9h48L33 23H12zm14 20h34L33 43H26zm18 19 29-29v18L40 57z'/%3E%3C/svg%3E">
@@ -1539,6 +1539,48 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
 #bayTop .bossChoice{margin-left:.4em}
 @media(max-width:910px){#bayTop .bossChoice small,.padMode #bayTitle{display:none}}
 @media(max-width:720px){#difficulty>span,#bayTop .bossChoice svg,.padMode .padBay,#home #difficulty .bossChoice small{display:none}}
+
+/* The observatory uses a separate home palette. Combat inherits its rig colors. */
+#home .nyxMark,#home.nyx #brand>svg{display:none}
+#home.nyx{--fire:#67f3ff;--tone:#a480ff;--ice:#91efff}
+#home.nyx .nyxMark{
+ display:inline-flex;gap:.88em;align-items:center;font-size:clamp(11px,1.02vw,20px);
+ letter-spacing:.18em;color:#dddeff;text-shadow:0 1px 6px #050526
+}
+#home.nyx #brand svg{color:#7deaff;filter:drop-shadow(0 0 .68em #4289ee7d)}
+#home.nyx #brand b{color:#a8eeff;letter-spacing:.16em;font-weight:800}
+#home.nyx #brand i{width:1px;height:1.1em;background:#b8aaff}
+#home.nyx #hero{background:radial-gradient(ellipse at 78% 22%,#434294,#161541 44%,#050721)}
+#home.nyx.showcase #hero{
+ background:linear-gradient(90deg,#02051ae8 0%,#070a23b8 29%,#120d3552 48%,transparent 64%),
+ linear-gradient(0deg,#03051bf2,transparent 31%,transparent 76%,#0406226b),
+ radial-gradient(ellipse at 74% 46%,transparent 27%,#09042755)
+}
+#home.nyx #title{filter:drop-shadow(0 .22em .22em #020517e0) drop-shadow(0 0 1.1em #3d6aff50)}
+#home.nyx #title g[fill-rule]{fill:url(#glacier)}
+#home.nyx .subtitle{color:#bcf4ff}
+#home.nyx .subtitle i:last-child{background:linear-gradient(90deg,#73edff,#a17fff 41%,transparent)}
+#home.nyx #start{color:#040d24;background:linear-gradient(107deg,#a1fbff,#55dbff 57%,#a598ff)}
+#home.nyx #start:before{background:#0b2575a6}
+#home.nyx #start:hover{background:#ebffff}
+#home.nyx .buttons #online{height:auto;background:linear-gradient(114deg,#9584fb,#644bd5);color:#e2daff;border-color:#bbaaff}
+#home.nyx .buttons #online:before{background:#0d0e31ef}
+#home.nyx .buttons #online:hover{color:#0c112f;background:#ded5ff}
+#home.nyx .buttons #online:hover:before{background:#ded5ff}
+#home.nyx #difficulty{color:#c6ccec}
+#home.nyx #difficulty .bossChoice.nyx{--accent:#a0efff;background:linear-gradient(115deg,#131b49ed,#26154cee);box-shadow:inset 0 0 1.24em #5561e837}
+#home.nyx #difficulty .bossChoice.nyx svg{fill:#ba9eff}
+#home.nyx #release{color:#c2daf6cf}
+#home.nyx #release i{background:repeating-linear-gradient(to right,#85f5ffe0 0 2px,transparent 2px 5px)}
+#home.nyx:not([hidden])~#tools :is(button,#quality){background:#0a0e2ed9;border-color:#a2befd75;color:#e0ebff}
+#home.nyx:not([hidden])~#tools #quality[aria-pressed=true]{border-color:#c395ff;background:#21164dec}
+#home.nyx:not([hidden])~#tools #quality[aria-pressed=true] :is(b,svg){color:#d3abff}
+#home.nyx:not([hidden])~#tools button:not(#quality):hover{background:#bdeeff;color:#0a1023}
+#home.nyx:not([hidden])~#portable{--fire:#79e9ff}
+@media(max-aspect-ratio:1/1){
+ #home.nyx.showcase #hero{background:linear-gradient(0deg,#020626fa,#080d2ec7 40%,transparent 68%,#0d0d3055)}
+}
+@media(max-width:700px){#home.nyx .nyxMark{font-size:0}#home.nyx #brand svg{font-size:12px}}
 </style>
 </head><body>
 <svg width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -1607,11 +1649,15 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
 <div id="view"></div>
 <section id="home" class="screen">
  <div id="hero"></div><canvas id="dust"></canvas>
- <div id="brand" aria-hidden="true"><svg><use href="#logo"/></svg></div>
+ <div id="brand" aria-hidden="true"><svg><use href="#logo"/></svg>
+  <span class="nyxMark"><svg viewBox="0 0 72 44">
+   <path d="M0 2l28 11 7 14-17-7-7-10 14 8-2-3-14-6zM72 2 44 13 37 27l17-7 7-10-14 8 2-3 14-6z"/>
+   <path fill="#b99bff" d="m15 23 17 7 4 12-9-9zm42 0-17 7-4 12 9-9z"/>
+   <path d="m36 8 4 6-4 8-4-8z"/></svg><b>NYX–12</b><i></i>天渊环庭</span></div>
  <main>
  <h1 aria-label="蚀日重装">
  <svg id="title" viewBox="0 0 461 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs><mask id="titlemask" maskUnits="userSpaceOnUse" x="0" y="0" width="461" height="108">
+  <defs><linearGradient id="glacier" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".52" stop-color="#e0faff"/><stop offset="1" stop-color="#a3c1ff"/></linearGradient><mask id="titlemask" maskUnits="userSpaceOnUse" x="0" y="0" width="461" height="108">
    <rect width="461" height="108" fill="white"/><image id="wear" width="461" height="108" preserveAspectRatio="none"/>
    <path stroke="black" stroke-width="1" d="m-2 90 195-49m-119 57 134-37m101-1 147-36m-223 22 26-7"/>
   </mask></defs>
@@ -1630,7 +1676,7 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
  </div>
  </main>
  <div id="difficulty"><span>作战难度</span><button id="difficultyBtn" aria-label="切换难度"><b>‹</b><em id="level">标准</em><b>›</b></button><button class="bossChoice" aria-label="切换首领" id="chooseBoss"><svg viewBox="0 0 32 22"><path d="M1 2l12 5 3 6 3-6 12-5-5 8-6 3-4 8-4-8-6-3z"/></svg><small>首领</small><b>夜枭</b><i>›</i></button></div>
- <div id="release" aria-hidden="true"><i></i> V 2.31</div>
+ <div id="release" aria-hidden="true"><i></i> V 2.32</div>
 </section>
 <section id="hangar" class="screen" aria-labelledby="bayTitle" hidden>
  <div class="bayShade"></div>
@@ -1854,7 +1900,7 @@ var EclipseViewport=(()=>{var c=Object.defineProperty;var b=Object.getOwnPropert
 
 (function startGame(attempt){
  const script=document.createElement("script")
- script.src="./game-v231.js?cn=1"+(attempt?"&retry="+attempt:"")
+ script.src="./game-v232.js?cn=1"+(attempt?"&retry="+attempt:"")
  script.onerror=function(){
    const step=document.getElementById("step")
    if(attempt<2){
