@@ -7,7 +7,7 @@
  <meta name="description" content="创建双人房间，在天渊环庭迎战夜枭，挑战赫利俄斯或进行机甲对决。支持单人出击与十六台机甲。在机甲选择界面对比十六台机甲的火力、机动、防护、控制与爆发。支持自动锁敌和手动瞄准切换、手机触控和360度自由视角。">
  <meta name="robots" content="noindex,nofollow">
  <link rel="preload" as="image" href="./cover-v19.webp">
- <link rel="preload" as="script" href="./game-v230.js?cn=1">
+ <link rel="preload" as="script" href="./game-v231.js?cn=1">
  <link rel="preload" as="image" crossorigin="anonymous" href="./sky.webp">
  <link rel="preload" as="image" crossorigin="anonymous" href="./deck.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff5625' d='M0 9h48L33 23H12zm14 20h34L33 43H26zm18 19 29-29v18L40 57z'/%3E%3C/svg%3E">
@@ -1630,7 +1630,7 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
  </div>
  </main>
  <div id="difficulty"><span>作战难度</span><button id="difficultyBtn" aria-label="切换难度"><b>‹</b><em id="level">标准</em><b>›</b></button><button class="bossChoice" aria-label="切换首领" id="chooseBoss"><svg viewBox="0 0 32 22"><path d="M1 2l12 5 3 6 3-6 12-5-5 8-6 3-4 8-4-8-6-3z"/></svg><small>首领</small><b>夜枭</b><i>›</i></button></div>
- <div id="release" aria-hidden="true"><i></i> V 2.30</div>
+ <div id="release" aria-hidden="true"><i></i> V 2.31</div>
 </section>
 <section id="hangar" class="screen" aria-labelledby="bayTitle" hidden>
  <div class="bayShade"></div>
@@ -1819,7 +1819,7 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
   <p class="pointerGuide">点右上角「自动」或按 X 切换手动瞄准。准星靠近敌机会减速跟随，按住开火可辅助对准，快速划开即可脱离。左摇杆控制移动和位移方向，右半屏轻点普攻，长按连射，按住后滑动跟枪。直接滑动只转视角，双指或滚轮缩放。副武器和技能点对应按钮释放。僚机自主攻击。</p>
   <p class="accent" id="manualTips"></p>
   <p class="padOnly">菜单用左摇杆或十字键选择，A 确认，B 返回。联机选机用 LB / RB，输码时 X 删除。暂停时左右选操作，上下滚动，Y 切换画质。</p>
-  <p class="kbdHelp">WASD 或方向键移动　左键 / J 连射　右键 / Q / K 副武器　空格 / Shift 沿移动方向机动　T 特殊功能　R / C 飞行升降　E 大招<br>中键按住转向，轻点回正。按 X 切换手动瞄准，移动鼠标直接转向，左键开火。Tab 释放或锁定鼠标。</p>
+  <p class="kbdHelp">WASD 或方向键移动　左键 / J 连射　右键 / Q / K 副武器　空格 / Shift 沿移动方向机动　T 特殊功能　R / C 飞行升降　E 大招<br>中键按住转向，轻点回正。按 X 切换手动瞄准，移近敌机时辅助跟随，左键开火时加强，向外移即可脱离。Tab 释放或锁定鼠标。</p>
  </div>
  <div id="results" hidden>
    <div id="rank"></div>
@@ -1854,7 +1854,7 @@ var EclipseViewport=(()=>{var c=Object.defineProperty;var b=Object.getOwnPropert
 
 (function startGame(attempt){
  const script=document.createElement("script")
- script.src="./game-v230.js?cn=1"+(attempt?"&retry="+attempt:"")
+ script.src="./game-v231.js?cn=1"+(attempt?"&retry="+attempt:"")
  script.onerror=function(){
    const step=document.getElementById("step")
    if(attempt<2){
