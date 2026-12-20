@@ -7,7 +7,7 @@
  <meta name="description" content="创建双人房间，在天渊环庭迎战夜枭，挑战赫利俄斯或进行机甲对决。支持单人出击与十六台机甲。在机甲选择界面对比十六台机甲的火力、机动、防护、控制与爆发。支持自动锁敌和手动瞄准切换、手机触控和360度自由视角。">
  <meta name="robots" content="noindex,nofollow">
  <link rel="preload" as="image" href="./cover-v19.webp">
- <link rel="preload" as="script" href="./game-v240.js?cn=1">
+ <link rel="preload" as="script" href="./game-v241.js?cn=1">
  <link rel="preload" as="image" crossorigin="anonymous" href="./sky.webp">
  <link rel="preload" as="image" crossorigin="anonymous" href="./deck.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff5625' d='M0 9h48L33 23H12zm14 20h34L33 43H26zm18 19 29-29v18L40 57z'/%3E%3C/svg%3E">
@@ -1668,9 +1668,6 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
 #hud.unleashed #partLocks button,#hud.opFilm #partLocks button{pointer-events:none}
 #bossHud #alert{top:calc(100% + .55em);width:max-content;padding:.47em 2.2em .57em;letter-spacing:.075em;animation:none}
 #intent{color:#ffce80;border-right:1px solid #ffb978aa;padding-right:.7em;margin-right:.7em}
-#bossHud #alert.intercept{background:linear-gradient(90deg,transparent,#082330ed 13%,#082330ed 87%,transparent)}
-#alert.intercept #aName{color:#95f5ff}
-#alert.intercept #alarmBar{background:#65e9ff;box-shadow:0 0 .6em #4fd6fb}
 #reticle.partAim #range{white-space:nowrap;width:max-content;left:50%;transform:translateX(-50%);color:#b5fbff;background:#071926d9;padding:.13em .54em;letter-spacing:.05em}
 #reticle.partAim{color:#99f5ff}
 @media(max-height:580px),(max-width:900px){
@@ -1779,7 +1776,7 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
  </div>
  </main>
  <div id="difficulty"><span>作战难度</span><button id="difficultyBtn" aria-label="切换难度"><b>‹</b><em id="level">标准</em><b>›</b></button><button class="bossChoice" aria-label="切换首领" id="chooseBoss"><svg viewBox="0 0 32 22"><path d="M1 2l12 5 3 6 3-6 12-5-5 8-6 3-4 8-4-8-6-3z"/></svg><small>首领</small><b>夜枭</b><i>›</i></button></div>
- <div id="release" aria-hidden="true"><i></i> V 2.40</div>
+ <div id="release" aria-hidden="true"><i></i> V 2.41</div>
 </section>
 <section id="hangar" class="screen" aria-labelledby="bayTitle" hidden>
  <div class="bayShade"></div>
@@ -1971,7 +1968,7 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
   </div>
   <p class="pilotTips" id="manualAction"></p>
   <p>点首领血条下的部件或按 Y 切换目标。手柄按住左摇杆再按下右摇杆。主武器打部件对本体造成 80% 伤害。部件亮橙时击破可打断蓄力，已经发射的导弹仍会落地。手动瞄准按实际落点判定。</p>
-  <p>首领瞄准光束时，四座蓝色光幕会升起。让红线截在光幕上，每座能抵挡两轮光束。自己的子弹可以穿过，导弹和冲击波仍要躲。手动瞄准也能击毁场外机组。</p>
+  <p>首领蓄力时，红线会跟随目标。等红线停止追踪，向侧面闪出火线。切换到手动瞄准还能击毁场外机组。</p>
   <p class="pointerGuide">点右上角「自动」或按 X 切换手动瞄准。准星靠近敌机会减速跟随，按住开火可辅助对准，快速划开即可脱离。左摇杆控制移动和位移方向，右半屏轻点普攻，长按连射，按住后滑动跟枪。直接滑动只转视角，双指或滚轮缩放。副武器和技能点对应按钮释放。僚机自主攻击。</p>
   <p class="accent" id="manualTips"></p>
   <p class="padOnly">菜单用左摇杆或十字键选择，A 确认，B 返回。联机选机用 LB / RB，输码时 X 删除。暂停时左右选操作，上下滚动，Y 切换画质。</p>
@@ -2010,7 +2007,7 @@ var EclipseViewport=(()=>{var d=Object.defineProperty;var E=Object.getOwnPropert
 
 (function startGame(attempt){
  const script=document.createElement("script")
- script.src="./game-v240.js?cn=1"+(attempt?"&retry="+attempt:"")
+ script.src="./game-v241.js?cn=1"+(attempt?"&retry="+attempt:"")
  script.onerror=function(){
    const step=document.getElementById("step")
    if(attempt<2){
