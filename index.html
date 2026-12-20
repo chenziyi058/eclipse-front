@@ -7,7 +7,7 @@
  <meta name="description" content="创建双人房间，在天渊环庭迎战夜枭，挑战赫利俄斯或进行机甲对决。支持单人出击与十六台机甲。在机甲选择界面对比十六台机甲的火力、机动、防护、控制与爆发。支持自动锁敌和手动瞄准切换、手机触控和360度自由视角。">
  <meta name="robots" content="noindex,nofollow">
  <link rel="preload" as="image" href="./cover-v19.webp">
- <link rel="preload" as="script" href="./game-v236.js?cn=1">
+ <link rel="preload" as="script" href="./game-v240.js?cn=1">
  <link rel="preload" as="image" crossorigin="anonymous" href="./sky.webp">
  <link rel="preload" as="image" crossorigin="anonymous" href="./deck.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff5625' d='M0 9h48L33 23H12zm14 20h34L33 43H26zm18 19 29-29v18L40 57z'/%3E%3C/svg%3E">
@@ -541,6 +541,10 @@ html:has(#portable:not([hidden])) #hangars{visibility:hidden}
 #reticle.manual.onTarget #range{color:#b7fff5}
 #reticle.manual #hitmark{filter:drop-shadow(0 0 2px black)}
 #reticle.manual #hitmark{stroke:white;stroke-width:4.2px}
+#reticle #hitmark{transform-origin:50% 50%;stroke-linecap:round;opacity:0}
+#reticle #hitmark[data-hit="rail"]{stroke:#8bf5ff;stroke-width:5px}
+#reticle #hitmark[data-hit="heavy"]{stroke:#ffbf73;stroke-width:5.6px}
+#reticle #hitmark:is([data-hit="split"],[data-hit="exposed"]){stroke:#ff784c;stroke-width:5px}
 #view.aiming{cursor:grab}
 #view.aiming.turning{cursor:grabbing}
 @media(orientation:portrait){
@@ -579,7 +583,12 @@ html:has(#portable:not([hidden])) #hangars{visibility:hidden}
 #home{--tone:#ff672c}
 #home #brand svg{width:3.25em;height:2em;color:#f8f9fb}
 #home #brand{min-height:36px}
-#home.showcase #hero{background:linear-gradient(90deg,#030812c2,#07111e73 30%,transparent 63%),linear-gradient(0deg,#020914d4,transparent 33%,transparent 80%,#03071230)}
+#home.showcase #hero{background:none}
+#home.showcase #hero:before,#home.showcase #hero:after{
+ content:"";position:absolute;inset:0;pointer-events:none
+}
+#home.showcase #hero:before{background:linear-gradient(90deg,#030812c2,#07111e73 30%,transparent 63%),linear-gradient(0deg,#020914d4,transparent 33%,transparent 80%,#03071230)}
+#home.showcase:not(.nyx) #hero:after,#home.nyx.showcase #hero:before{opacity:0}
 #home h1{width:100%}
 #home main{width:clamp(290px,calc(42.4 * var(--unit)),960px);top:50%}
 #home .buttons{margin-top:clamp(28px,6.1vh,90px);gap:1em}
@@ -590,7 +599,7 @@ html:has(#portable:not([hidden])) #hangars{visibility:hidden}
 #home #difficulty{min-height:36px}
 #difficultyBtn{min-height:36px}
 @media(orientation:portrait){
- #home.showcase #hero{background:linear-gradient(0deg,#030816f2,#040b18a1 30%,#0307120a 58%,transparent 81%,#02051366)}
+ #home.showcase #hero:before{background:linear-gradient(0deg,#030816f2,#040b18a1 30%,#0307120a 58%,transparent 81%,#02051366)}
  #home main{width:86vw;left:7vw;top:auto;bottom:max(21%,calc(var(--bottom) + 77px));transform:none}
  #home h1{width:min(86vw,57vh)}
  #home .buttons{gap:2vw;margin-top:5vh}
@@ -1264,8 +1273,11 @@ html:has(#hud[data-rig="4"].unleashed:not([hidden])) #tools button:not(#pauseBtn
 #wingMark,#wingBar{position:absolute;pointer-events:none;z-index:4;font-size:clamp(10px,1.05vw,16px);font-weight:700;white-space:nowrap;letter-spacing:.05em;background:#061420cf;padding:.3em .69em;color:#74ffdd;transform:translateX(-50%)}
 #wingMark{border-bottom:2px solid currentColor}
 #hud.rival #wingMark{color:#ff9872}
-#wingBar{top:calc(max(4.7%,var(--top)) + 3.8em);left:50%;display:flex;gap:1.2em}
+#wingBar{top:calc(max(4.7%,var(--top) + 6px) + 2.6em);left:max(4%,var(--left) + 12px);transform:none;display:flex;gap:1.2em}
 #wingBar i{height:2px;width:100%;position:absolute;left:0;bottom:0;background:#74ffdd;transform-origin:left}
+@media(min-aspect-ratio:1/1){
+ #wingBar:not([hidden])~#pilotOps{top:max(13%,calc(max(4.7%,var(--top) + 6px) + 4.6 * clamp(10px,1.05vw,16px) + 7px))}
+}
 @media(max-height:480px),(max-width:820px){
  #roomLobby{font-size:clamp(11px,1.45vw,14px);--safeT:max(5vh,calc(var(--top) + 5px));--safeB:max(5vh,calc(var(--bottom) + 5px))}
  .netPanel{gap:3.7vh;width:45vw}
@@ -1276,7 +1288,7 @@ html:has(#hud[data-rig="4"].unleashed:not([hidden])) #tools button:not(#pauseBtn
  .numberBar{padding:.4em .6em}
  .numberBar button{padding:.4em .61em}
  #linkPilots button{font-size:.93em}
- #wingBar{top:calc(max(4.1%,var(--top)) + 3.6em)}
+ #wingBar{top:calc(max(4.7%,var(--top) + 6px) + 2.5em);gap:.62em}
 }
 @media(max-width:680px),(max-height:348px){
  .netPanel{gap:2.4vh}
@@ -1539,7 +1551,7 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
 #home #difficulty .bossChoice,#bayTop .bossChoice{
  --accent:#ff995b;display:inline-flex;gap:.52em;padding:.44em .71em;letter-spacing:.05em;border:1px solid color-mix(in srgb,var(--accent) 63%,transparent);background:linear-gradient(110deg,#080f1df5,#10182bdf);color:white;min-height:34px;font:700 clamp(12px,1.01vw,17px) OX,sans-serif}
 #home #difficulty .bossChoice.nyx,#bayTop .bossChoice.nyx{--accent:#b9afff}
-#home #difficulty .bossChoice b,#bayTop .bossChoice b{font:inherit;color:#fff}
+#home #difficulty .bossChoice b,#bayTop .bossChoice b{font:inherit;color:#fff;min-width:4.25em;text-align:center}
 .bossChoice svg{width:1.6em;height:1.18em;fill:var(--accent)}
 .bossChoice small,#coopTarget{color:var(--accent,#b7d9ff);font-style:normal}
 .bossChoice i{font:700 1.4em/.8 OX;color:var(--accent)}
@@ -1557,17 +1569,23 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
 #home.nyx #brand svg{color:#7deaff;filter:drop-shadow(0 0 .68em #4289ee7d)}
 #home.nyx #brand b{color:#a8eeff;letter-spacing:.16em;font-weight:800}
 #home.nyx #brand i{width:1px;height:1.1em;background:#b8aaff}
-#home.nyx #hero{background:radial-gradient(ellipse at 78% 22%,#434294,#161541 44%,#050721)}
-#home.nyx.showcase #hero{
+#home.nyx:not(.showcase) #hero{background:radial-gradient(ellipse at 78% 22%,#434294,#161541 44%,#050721)}
+#home.showcase #hero:after{
  background:linear-gradient(90deg,#02051ae8 0%,#070a23b8 29%,#120d3552 48%,transparent 64%),
  linear-gradient(0deg,#03051bf2,transparent 31%,transparent 76%,#0406226b),
  radial-gradient(ellipse at 74% 46%,transparent 27%,#09042755)
 }
 #home.nyx #title{filter:drop-shadow(0 .22em .22em #020517e0) drop-shadow(0 0 1.1em #3d6aff50)}
-#home.nyx #title g[fill-rule]{fill:url(#glacier)}
+#home #title g[fill-rule]{fill:url(#glacier)}
+#home:not(.nyx) #glacier stop{stop-color:#f8f8f2}
 #home.nyx .subtitle{color:#bcf4ff}
 #home.nyx .subtitle i:last-child{background:linear-gradient(90deg,#73edff,#a17fff 41%,transparent)}
-#home.nyx #start{color:#040d24;background:linear-gradient(107deg,#a1fbff,#55dbff 57%,#a598ff)}
+#home.nyx #start{color:#040d24}
+#home #start:after{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+ background:linear-gradient(107deg,#a1fbff,#55dbff 57%,#a598ff);opacity:0
+}
+#home.nyx #start:not(:hover):after{opacity:1}
 #home.nyx #start:before{background:#0b2575a6}
 #home.nyx #start:hover{background:#ebffff}
 #home.nyx .buttons #online{height:auto;background:linear-gradient(114deg,#9584fb,#644bd5);color:#e2daff;border-color:#bbaaff}
@@ -1585,9 +1603,87 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
 #home.nyx:not([hidden])~#tools button:not(#quality):hover{background:#bdeeff;color:#0a1023}
 #home.nyx:not([hidden])~#portable{--fire:#79e9ff}
 @media(max-aspect-ratio:1/1){
- #home.nyx.showcase #hero{background:linear-gradient(0deg,#020626fa,#080d2ec7 40%,transparent 68%,#0d0d3055)}
+ #home.showcase #hero:after{background:linear-gradient(0deg,#020626fa,#080d2ec7 40%,transparent 68%,#0d0d3055)}
 }
 @media(max-width:700px){#home.nyx .nyxMark{font-size:0}#home.nyx #brand svg{font-size:12px}}
+
+/* Animate content inside the controls so their pointer targets and the
+   measurements used by the hangar camera remain stable during entry. */
+@keyframes panelIn{from{opacity:.28;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes badgeIn{from{opacity:.45;translate:-8px 0}to{opacity:1;translate:0 0}}
+@media(prefers-reduced-motion:no-preference){
+ /* Keep both large gradients resident while the home screen is visible.
+    A completely transparent layer is rasterized on the first switch. */
+ #home.showcase #hero:before,#home.showcase #hero:after{will-change:opacity;transition:opacity .46s ease-in-out}
+ #home.showcase:not(.nyx) #hero:after,#home.nyx.showcase #hero:before{opacity:.006}
+ #home #glacier stop{transition:stop-color .4s ease-in-out}
+ #home #title{transition:filter .4s}
+ #home .subtitle,#difficulty,#release,.bossChoice small,.bossChoice i{transition:color .32s}
+ .bossChoice svg{transition:fill .28s}
+ #home #start:after{transition:opacity .36s}
+ #home #start:hover:after{transition-duration:.12s}
+ #home #start svg,.bossChoice i,#toTitle svg,#roomBack svg{transition:transform .2s ease-out,color .32s}
+ #home.showcase h1,#hangar:not(.roomView) #rigDetails,#roomLobby .netPage,#modal article{
+   animation:panelIn .27s cubic-bezier(.2,.74,.22,1)
+ }
+ #home.showcase .buttons,#hangar:not(.roomView) #roster,#netDock>div:first-child,#roomLobby header{
+   animation:badgeIn .31s cubic-bezier(.2,.74,.22,1)
+ }
+ #roomLobby,#compareRigs[open],#compareRigs[open]::backdrop,#photobar{animation:show .18s ease-out}
+ :is(#home,#hangar,#roomLobby,#modal,#compareRigs) button{
+   transition:transform .18s ease-out,box-shadow .2s,border-color .24s,color .24s,background-color .19s
+ }
+ :is(#home,#hangar,#roomLobby,#modal,#compareRigs) button:active{transition-duration:.06s}
+ :is(#roster,#linkPilots) button svg{transition:transform .22s ease-out}
+ :is(#roster,#linkPilots) button[aria-pressed=true] svg{transform:scale(1.07)}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .bossChoice:hover i{transform:translateX(2px)}
+ #toTitle:hover svg{transform:translateX(-3px)}
+ :is(#roster,#linkPilots) button:hover svg{transform:scale(1.075)}
+}
+@media(prefers-reduced-motion:reduce){
+ :is(#home,#hangar,#roomLobby,#modal,#compareRigs) button,#modal{transition:none;animation:none}
+}
+/* Three fire-control contacts share the width and perspective of the hull
+   gauge. The attack tell always flows beneath them, including in co-op. */
+#partLocks{display:grid;grid-template-columns:1fr .82fr 1fr;gap:4px;margin:.39em auto 0;width:min(100%,28em);font-size:clamp(12px,.88vw,17px)}
+#partLocks button{min-height:2.18em;gap:.5em;letter-spacing:.08em;color:#e4f1f9;background:linear-gradient(105deg,#091321da,#10253bea);clip-path:polygon(.42em 0,100% 0,calc(100% - .42em) 100%,0 100%);border-top:1px solid #a6d5ef57;transition:transform .13s ease}
+#partLocks button[aria-pressed=false]:not(.primed):hover:not(:disabled),#partLocks button[aria-pressed=false]:not(.primed):focus-visible{background:#244965f5}
+#partLocks b{font:600 .92em OX,sans-serif;letter-spacing:.015em;color:#c9deef}
+#partLocks button[aria-pressed=true]{background:linear-gradient(100deg,#8beeff,#cef8ff);color:#031420;text-shadow:none;border-color:#fff}
+#partLocks button[aria-pressed=true] b{color:inherit}
+#partLocks i{position:absolute;left:0;right:0;bottom:0;height:2px;background:#71d7ff;transform-origin:left;transition:transform .11s linear}
+#partLocks button[aria-pressed=true] i{background:#0785ab}
+#partLocks button.critical i{background:#ff8a37}
+#partLocks button.primed{border-top-color:#ffd286;background:linear-gradient(100deg,#692612f7,#40251cf2);color:#ffe0b4}
+#partLocks button.primed[aria-pressed=true]{background:linear-gradient(100deg,#ffad64,#ffe2ad);color:#281000}
+#partLocks button.primed i{background:#ff964c}
+#partLocks button.primed[aria-pressed=true] i{background:#e6580c}
+#partLocks button:disabled{cursor:default;background:#131a23cf;border-color:#79899d47}
+#partLocks button:disabled span{color:#93a0ae;text-decoration:line-through}
+#partLocks button:disabled b{color:#ffad7f}
+#partLocks kbd{border:1px solid currentColor;padding:0 .31em;border-radius:2px;font:700 .91em/1.2 OX,sans-serif}
+.touchViewport #partLocks kbd,.padMode #partLocks kbd{display:none}
+#hud.unleashed #partLocks button,#hud.opFilm #partLocks button{pointer-events:none}
+#bossHud #alert{top:calc(100% + .55em);width:max-content;padding:.47em 2.2em .57em;letter-spacing:.075em;animation:none}
+#intent{color:#ffce80;border-right:1px solid #ffb978aa;padding-right:.7em;margin-right:.7em}
+#bossHud #alert.intercept{background:linear-gradient(90deg,transparent,#082330ed 13%,#082330ed 87%,transparent)}
+#alert.intercept #aName{color:#95f5ff}
+#alert.intercept #alarmBar{background:#65e9ff;box-shadow:0 0 .6em #4fd6fb}
+#reticle.partAim #range{white-space:nowrap;width:max-content;left:50%;transform:translateX(-50%);color:#b5fbff;background:#071926d9;padding:.13em .54em;letter-spacing:.05em}
+#reticle.partAim{color:#99f5ff}
+@media(max-height:580px),(max-width:900px){
+ #partLocks{font-size:11px;gap:2px;margin-top:3px;width:100%}
+ #partLocks button{min-height:26px;gap:.28em;letter-spacing:0}
+ #bossHud #alert{top:calc(100% + 4px);font-size:11px;letter-spacing:.025em;padding:.33em 1.6em .47em}
+ #bossHud .bossName{margin-bottom:.24em}
+}
+@media(max-width:650px){
+ #partLocks{width:max(100%,183px);margin-left:50%;transform:translateX(-50%)}
+ #partLocks button{font-size:10px}
+ #bossHud #alert{font-size:10px}
+}
 </style>
 </head><body>
 <svg width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg">
@@ -1683,7 +1779,7 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
  </div>
  </main>
  <div id="difficulty"><span>作战难度</span><button id="difficultyBtn" aria-label="切换难度"><b>‹</b><em id="level">标准</em><b>›</b></button><button class="bossChoice" aria-label="切换首领" id="chooseBoss"><svg viewBox="0 0 32 22"><path d="M1 2l12 5 3 6 3-6 12-5-5 8-6 3-4 8-4-8-6-3z"/></svg><small>首领</small><b>夜枭</b><i>›</i></button></div>
- <div id="release" aria-hidden="true"><i></i> V 2.36</div>
+ <div id="release" aria-hidden="true"><i></i> V 2.40</div>
 </section>
 <section id="hangar" class="screen" aria-labelledby="bayTitle" hidden>
  <div class="bayShade"></div>
@@ -1797,6 +1893,12 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
  <div id="bossHud">
    <div class="bossName"><span id="bName">赫利俄斯 <b>HELIOS-09</b></span><span id="phase">PHASE 01</span></div>
    <div class="track enemy"><i id="bhp"></i></div><div class="track stagger"><i id="stagger"></i></div>
+   <div id="partLocks" hidden role="group" aria-label="主武器锁定部位">
+    <button id="lock1" type="button"><span></span><b></b><i></i></button>
+    <button id="lock0" type="button" aria-keyshortcuts="Y" title="锁定核心 · Y 循环切换目标"><kbd>Y</kbd><span>核心</span></button>
+    <button id="lock2" type="button"><span></span><b></b><i></i></button>
+   </div>
+   <div id="alert" hidden><span id="intent" hidden></span><span id="aName"></span><b id="aHint"></b><div id="alarmBar"></div></div>
  </div>
  <div id="ticker"><i></i><span id="time">00:00</span><button id="cycleRig" hidden>切换机甲 <b>›</b></button></div>
  <div id="bearing" hidden><svg viewBox="0 0 36 36"><path d="M6 6 31 18 6 30 13 18Z"/><path d="M3 8 9 18 3 28" fill="none" stroke="#fff" stroke-width="1.6"/></svg><b></b></div>
@@ -1815,7 +1917,6 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
   <div id="range"></div>
  </div>
  <div id="finisher" hidden><div><svg><use href="#raptor"/></svg><strong></strong></div><b></b><i id="finTime"></i></div>
- <div id="alert" hidden><span id="aName"></span><b id="aHint"></b><div id="alarmBar"></div></div>
  <div id="note"></div>
  <div id="self">
   <div id="statusLine" hidden></div><div class="id"><svg><use href="#logo"/></svg><span><em id="hudName">游隼</em> <b id="hudCode">K–07</b></span><strong id="hpValue">1000</strong></div>
@@ -1869,6 +1970,8 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
    <small>按下摇杆触发 LS↓、RS↓。单人按视图键摄影，暂停时上下滚动说明。<br>库卡十字键　↑ 快换　← 拆解　→ 搬运　↓ 炮台</small>
   </div>
   <p class="pilotTips" id="manualAction"></p>
+  <p>点首领血条下的部件或按 Y 切换目标。手柄按住左摇杆再按下右摇杆。主武器打部件对本体造成 80% 伤害。部件亮橙时击破可打断蓄力，已经发射的导弹仍会落地。手动瞄准按实际落点判定。</p>
+  <p>首领瞄准光束时，四座蓝色光幕会升起。让红线截在光幕上，每座能抵挡两轮光束。自己的子弹可以穿过，导弹和冲击波仍要躲。手动瞄准也能击毁场外机组。</p>
   <p class="pointerGuide">点右上角「自动」或按 X 切换手动瞄准。准星靠近敌机会减速跟随，按住开火可辅助对准，快速划开即可脱离。左摇杆控制移动和位移方向，右半屏轻点普攻，长按连射，按住后滑动跟枪。直接滑动只转视角，双指或滚轮缩放。副武器和技能点对应按钮释放。僚机自主攻击。</p>
   <p class="accent" id="manualTips"></p>
   <p class="padOnly">菜单用左摇杆或十字键选择，A 确认，B 返回。联机选机用 LB / RB，输码时 X 删除。暂停时左右选操作，上下滚动，Y 切换画质。</p>
@@ -1907,7 +2010,7 @@ var EclipseViewport=(()=>{var d=Object.defineProperty;var E=Object.getOwnPropert
 
 (function startGame(attempt){
  const script=document.createElement("script")
- script.src="./game-v236.js?cn=1"+(attempt?"&retry="+attempt:"")
+ script.src="./game-v240.js?cn=1"+(attempt?"&retry="+attempt:"")
  script.onerror=function(){
    const step=document.getElementById("step")
    if(attempt<2){
