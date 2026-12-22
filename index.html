@@ -7,7 +7,7 @@
  <meta name="description" content="创建双人房间，在天渊环庭迎战夜枭，挑战赫利俄斯或进行机甲对决。支持单人出击与十六台机甲。在机甲选择界面对比十六台机甲的火力、机动、防护、控制与爆发。支持自动锁敌和手动瞄准切换、手机触控和360度自由视角。">
  <meta name="robots" content="noindex,nofollow">
  <link rel="preload" as="image" href="./cover-v19.webp">
- <link rel="preload" as="script" href="./game-v243.js?cn=1">
+ <link rel="preload" as="script" href="./game-v250.js?cn=1">
  <link rel="preload" as="image" crossorigin="anonymous" href="./sky.webp">
  <link rel="preload" as="image" crossorigin="anonymous" href="./deck.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ff5625' d='M0 9h48L33 23H12zm14 20h34L33 43H26zm18 19 29-29v18L40 57z'/%3E%3C/svg%3E">
@@ -1588,12 +1588,15 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
 @media(max-width:720px){#difficulty>span,#bayTop .bossChoice svg,.padMode .padBay,#home #difficulty .bossChoice small{display:none}}
 
 /* The observatory uses a separate home palette. Combat inherits its rig colors. */
-#home .nyxMark,#home.nyx #brand>svg{display:none}
+#home .nyxMark,#home.nyx .heliosMark{display:none}
 #home.nyx{--fire:#67f3ff;--tone:#a480ff;--ice:#91efff}
-#home.nyx .nyxMark{
+#home.nyx .nyxMark,#home .heliosMark{
  display:inline-flex;gap:.88em;align-items:center;font-size:clamp(11px,1.02vw,20px);
  letter-spacing:.18em;color:#dddeff;text-shadow:0 1px 6px #050526
 }
+#home .heliosMark{color:#fff2dd;text-shadow:0 1px 6px #241005}
+#home .heliosMark b{color:#ffc381;letter-spacing:.14em;font-weight:800}
+#home .heliosMark i{width:1px;height:1.1em;background:#ff9651}
 #home.nyx #brand svg{color:#7deaff;filter:drop-shadow(0 0 .68em #4289ee7d)}
 #home.nyx #brand b{color:#a8eeff;letter-spacing:.16em;font-weight:800}
 #home.nyx #brand i{width:1px;height:1.1em;background:#b8aaff}
@@ -1633,7 +1636,7 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
 @media(max-aspect-ratio:1/1){
  #home.showcase #hero:after{background:linear-gradient(0deg,#020626fa,#080d2ec7 40%,transparent 68%,#0d0d3055)}
 }
-@media(max-width:700px){#home.nyx .nyxMark{font-size:0}#home.nyx #brand svg{font-size:12px}}
+@media(max-width:700px){#home.nyx .nyxMark,#home .heliosMark{font-size:0}#home #brand svg,#home.nyx #brand svg{font-size:12px}}
 
 /* Animate content inside the controls so their pointer targets and the
    measurements used by the hangar camera remain stable during entry. */
@@ -1675,6 +1678,46 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
 }
 /* Three fire-control contacts share the width and perspective of the hull
    gauge. The attack tell always flows beneath them, including in co-op. */
+/* The two launch modes stay adjacent, including on the narrow bay. */
+#hangar .bayActions{gap:.66em;align-items:stretch}
+#hangar #launch{width:29%;padding-inline:.73em;white-space:nowrap;font-size:1.04em}
+#hangar #endless{width:25%;border:1px solid var(--tone);color:var(--tone);background:#061929e0;white-space:nowrap;font-weight:700;letter-spacing:.06em;gap:.39em;padding:0}
+#hangar #endless:hover,#hangar #endless:focus-visible{background:var(--tone);color:#03101d}
+#endless svg{width:1.29em;height:1em}
+#hangar #hangars{gap:.85em}
+#hangar #hangars button{font-size:.88em;gap:.28em}
+#hangar #hangars #trial:after{right:-.47em}
+@media(max-width:980px),(max-height:525px){
+ #hangar #launch{padding-inline:.33em;justify-content:center}
+ #hangar #launch svg,#hangar #hangars button svg{display:none}
+}
+@media(max-width:735px),(max-height:360px){
+ #hangar #endless svg{display:none}
+ #hangar #launch,#hangar #endless{font-size:.96em;letter-spacing:.03em}
+ #hangar .bayActions{gap:.4em}
+}
+#raidMarks{position:absolute;inset:0;pointer-events:none}
+#raidMarks>div{--tag:#ffd699;position:absolute;font-weight:700;font-size:clamp(10px,.84vw,16px);transform:translate(-50%,-100%);background:linear-gradient(0deg,#130e0bd6,#0b10199c);color:var(--tag);text-shadow:0 1px 3px black;line-height:1.55;min-width:4.6em;padding:0 .55em 3px;white-space:nowrap;text-align:center;letter-spacing:.05em;border-bottom:2px solid #020813cc}
+#raidMarks .elite{--tag:#ff9468}
+#raidMarks .locked{--tag:#a3f6ff;background:#062131ea}
+#raidMarks .locked:before,#raidMarks .locked:after{content:"";position:absolute;width:4px;height:55%;top:-1px;border:1px solid var(--tag);border-bottom:0}
+#raidMarks .locked:before{left:-1px;border-right:0}
+#raidMarks .locked:after{right:-1px;border-left:0}
+#raidMarks i{position:absolute;bottom:0;left:0;right:0;height:2px;transform-origin:left;background:var(--tag)}
+#raidMarks .firing:not(.locked){color:#fff;background:#7f251bf2}
+#raidNext{display:flex;gap:.52em;pointer-events:auto;background:#071a2ede;color:#e6faff;border:1px solid #8adcea9c;line-height:1.25;font-size:clamp(12px,.87vw,17px);letter-spacing:.1em;min-height:30px;padding:.4em 1.45em;margin:.38em auto 0}
+#raidNext kbd{font:700 1em OX,sans-serif;color:#86edff}
+#raidNext:hover{background:#174661}
+#hud.endless:has(#raidNext:not([hidden])) #lock0 kbd{display:none}
+.touchViewport #raidNext kbd,.padMode #raidNext kbd{display:none}
+#raidClear{position:absolute;top:32%;left:50%;transform:translate(-50%,-50%);padding:1.2em 6em;text-align:center;background:linear-gradient(90deg,transparent,#041829eb 25% 75%,transparent);color:#c0f5ff;text-shadow:0 1px 7px #000;white-space:nowrap}
+#raidClear b{display:block;color:white;font-size:1.66em;letter-spacing:.15em;margin-bottom:.22em}
+#raidClear span{font-size:.96em;letter-spacing:.08em}
+@media(max-height:480px){
+ #raidNext{min-height:26px;padding:.22em .85em;font-size:11px;margin-top:3px}
+ #raidClear{top:38%;font-size:11px}
+ #raidMarks>div{font-size:9px}
+}
 #partLocks{display:grid;grid-template-columns:1fr .82fr 1fr;gap:4px;margin:.39em auto 0;width:min(100%,28em);font-size:clamp(12px,.88vw,17px)}
 #partLocks button{min-height:2.18em;gap:.5em;letter-spacing:.08em;color:#e4f1f9;background:linear-gradient(105deg,#091321da,#10253bea);clip-path:polygon(.42em 0,100% 0,calc(100% - .42em) 100%,0 100%);border-top:1px solid #a6d5ef57;transition:transform .13s ease}
 #partLocks button[aria-pressed=false]:not(.primed):hover:not(:disabled),#partLocks button[aria-pressed=false]:not(.primed):focus-visible{background:#244965f5}
@@ -1708,6 +1751,201 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
  #partLocks{width:max(100%,183px);margin-left:50%;transform:translateX(-50%)}
  #partLocks button{font-size:10px}
  #bossHud #alert{font-size:10px}
+}
+
+/* Combat prompts occupy the existing notice lane, leaving both thumbs free. */
+#hud.testing #ticker{align-items:stretch;flex-direction:column;gap:4px}
+#practice{
+ min-height:34px;padding:0 .64em;font-size:.84em;letter-spacing:.06em;color:#ffdcab;
+ background:linear-gradient(100deg,#342318ed,#10131ddd);border-left:2px solid #ffad57
+}
+#hud.unleashed #practice{pointer-events:none}
+#hud.lastStand #phase{color:#ffb26d}
+#hud.lastStand #bhp{background:linear-gradient(90deg,#ff9f40,#ff4322)}
+#hud.lastStand #cineSub{color:#ffdeb4}
+#counterCall{
+ --signal:#7bf8ff;position:absolute;z-index:2;bottom:24%;left:50%;transform:translateX(-50%);
+ font-size:clamp(12px,1.03vw,19px);display:flex;align-items:center;gap:.92em;
+ padding:.58em 1.55em;letter-spacing:.07em;white-space:nowrap;
+ background:linear-gradient(100deg,#07141cf2,#081121d6);clip-path:polygon(.6em 0,100% 0,calc(100% - .6em) 100%,0 100%)
+}
+#counterCall.guard{--signal:#ffcc77}
+#counterCall.confirmed{--signal:#8dfbcb}
+#counterTag{font-weight:900;color:var(--signal);text-shadow:0 0 10px #00bbff4d}
+#counterHint{font-size:.92em;letter-spacing:.03em;font-variant-numeric:tabular-nums}
+#counterBar{position:absolute;bottom:0;left:0;width:100%;height:2px;transform-origin:left;background:var(--signal)}
+#counterResult{color:#96f3ec;font-size:.95em;letter-spacing:.11em;margin:.4em 0}
+#hud.finishing>:not(#victoryShot),html:has(#hud.finishing:not([hidden])) :is(#tools,#fullscreen,#qualityTip){display:none!important}
+#victoryShot{
+ position:absolute;inset:0;display:flex;justify-content:space-between;align-items:flex-end;
+ padding:0 max(var(--pad),var(--right) + 14px) max(7vh,var(--bottom) + 9px) max(var(--pad),var(--left) + 14px);
+ background:linear-gradient(0deg,#01050bd9,transparent 29%,transparent 86%,#01040b5c);
+ box-shadow:inset 0 3.7vh #020508,inset 0 -3.7vh #020508
+}
+#victoryShot>div{border-left:3px solid #ffad62;padding-left:1em}
+#victoryShot small{display:block;font:700 clamp(11px,1.03vw,18px)/1.25 OX,sans-serif;letter-spacing:.27em;color:#ffd3a9}
+#shotName{display:block;margin-top:.22em;letter-spacing:.15em;font-size:clamp(20px,2.28vw,48px);line-height:1.2}
+#hud #skipShot{min-height:38px;padding:.52em 1em;gap:.75em;border:1px solid #c6ddfa68;color:#eef6ff;background:#08111cc7;font-size:clamp(12px,1vw,17px)}
+#skipShot:hover{background:#354b61}
+@media(max-height:540px){
+ #hud.testing #practice{min-height:30px}
+ #counterCall{font-size:11px;bottom:25%;padding:.46em 1.13em}
+ #victoryShot{padding-bottom:max(6.8vh,var(--bottom) + 8px)}
+}
+@media(prefers-reduced-motion:no-preference){
+ #counterCall{animation:show .09s ease-out}
+ #victoryShot>div{animation:show .18s ease-out}
+}
+
+/* V2.47 · In-flight loadout */
+#modDock{gap:.44em;min-height:34px;padding:.36em .69em;border-left:2px solid #9fc8e0;background:#07131ee8;color:#c8e6fb;font-size:clamp(12px,.98vw,18px);white-space:nowrap}
+#modDock.available,#hud.testing #modDock{color:var(--tone);border-color:currentColor}
+#modDock.available{box-shadow:inset 0 0 18px #64e5ef27}
+#modDock kbd,#modRoll kbd{background:transparent;border:1px solid #bdddef83;border-radius:2px;padding:.04em .31em;font:600 .86em OX,sans-serif;color:inherit}
+#modDock:hover{background:#183647}
+#hud.testing #modDock{position:absolute;left:calc(100% + 5px);top:0;height:36px}
+#hud.testing #pilotOps{top:max(17%,calc(max(4.7%,var(--top) + 6px) + 82px))}
+#hud:has(#wingBar:not([hidden])) #modDock{min-height:24px;padding-block:.12em}
+#hud.unleashed #modDock{pointer-events:none}
+#modPlate{color:#ffcb84;letter-spacing:.02em}
+.id:has(#modPlate:not([hidden])) #hudCode{display:none}
+#modResult{margin:.55em 0;color:var(--tone);font-size:clamp(11px,.95vw,18px)}
+html:has(#modMenu:not([hidden])) :is(#fullscreen,#tools,#qualityTip){visibility:hidden}
+.touchViewport #modDock kbd,.touchViewport #modRoll kbd,.padMode #modDock kbd,.padMode #modRoll kbd{display:none}
+#modMenu{z-index:16;display:grid;place-items:center;isolation:isolate;
+ background:linear-gradient(180deg,#040c16ed,#030c19a6 42%,#030a13eb),#08121a60;
+ backdrop-filter:blur(6px);padding:max(1.8vh,var(--top) + 4px) max(3vw,var(--right) + 12px) max(1.8vh,var(--bottom) + 4px) max(3vw,var(--left) + 12px);
+ --ink:#9db6c9;--mt:clamp(12px,min(1.23vw,2.1vh),22px)}
+.modConsole{width:min(100%,76vw,138vh,1680px);font-size:var(--mt);display:grid;gap:clamp(9px,2.8vh,36px)}
+.modConsole header,.modConsole footer,#modSlots,#modSlots ol{display:flex;align-items:center;gap:1.05em}
+.modConsole h2{font-size:2.06em;letter-spacing:.08em;line-height:1.15;margin:.16em 0 0}
+#modPilot{color:var(--tone);font-size:.87em;letter-spacing:.16em;white-space:pre}
+#modSource{margin-top:auto;padding:0 0 .22em 1.12em;color:#c8d8e4;border-left:1px solid #9db6c958;font-size:.98em;line-height:1.35}
+#modClose{margin-left:auto;gap:.67em;color:#d1e3ee;min-height:38px}
+#modClose svg{width:1.9em;height:1.9em;border:1px solid #cce7ff4a}
+#modClose:hover,#modReset:hover{color:var(--tone)}
+#modCards{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:1.1em}
+.modCard{
+ display:flex;min-width:0;flex-direction:column;align-items:stretch;justify-content:flex-start;text-align:left;
+ position:relative;isolation:isolate;color:#e8f3fc;line-height:1.4;
+ padding:1.24em 1.36em 1.62em;
+ --cut:polygon(0 0,calc(100% - 1.2em) 0,100% 1.2em,100% 100%,1.2em 100%,0 calc(100% - 1.2em));
+ clip-path:var(--cut);background:#b7d6ed52
+}
+.modCard::before,.modCard::after{content:'';position:absolute;pointer-events:none;z-index:-1}
+.modCard::before{inset:1px;clip-path:var(--cut);
+ background:radial-gradient(ellipse at 50% 33%,color-mix(in srgb,var(--signal) 13%,transparent),transparent 63%),linear-gradient(155deg,#192630,#08121f 70%)}
+.modCard::after{inset:auto 0 0;height:3px;background:var(--signal);opacity:.18}
+.modLabel{display:flex;align-items:center;justify-content:space-between;color:var(--signal);font-size:.86em;letter-spacing:.055em}
+.modLabel b{font-size:1.17em;color:#adbbcf;font-variant-numeric:tabular-nums}
+.modBadge{width:calc(100% + 2.72em);margin:.35em -1.36em .8em;height:clamp(78px,21vh,290px);color:var(--signal);fill:none;stroke:currentColor;overflow:hidden}
+.modWire{opacity:.28;stroke-width:.86}
+.modDial{opacity:.58;stroke-width:4}
+.modSocket{fill:#07101e;stroke-width:1.6}
+.modGlyph{stroke-width:3;stroke-linecap:square;stroke-linejoin:bevel;filter:drop-shadow(0 0 6px currentColor)}
+.modCard strong{font-size:1.53em;letter-spacing:.04em;line-height:1.32}
+.modCard p{font-size:1.02em;font-weight:500;line-height:1.6;color:#c2d4e1;margin:.55em 0 0;text-wrap:pretty}
+button.modCard:hover{background:var(--signal)}
+button.modCard[aria-pressed=true]{background:var(--signal)}
+button.modCard[aria-pressed=true]::before{
+ inset:2px;background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--signal) 24%,transparent),transparent 72%),linear-gradient(170deg,#122536,#07111e)}
+button.modCard[aria-pressed=true]::after{opacity:1;height:5px}
+.modCard[aria-pressed=true] .modLabel b{color:#071521;background:var(--signal);padding:0 .36em}
+.modCard[aria-pressed=true] .modWire{opacity:.64}
+.modCard[aria-pressed=true] .modSocket{stroke-width:2.3}
+.modCard[aria-pressed=true] strong{color:var(--signal)}
+#modSlots{font-size:.94em;color:#c0d6e4;white-space:nowrap;gap:1.5em}
+#modSlots ol{flex:1;list-style:none;margin:0;padding:0;gap:.58em}
+#modSlots li{flex:1;background:#abcdf00b;border-bottom:1px solid #94aec555;text-align:center;padding:.6em .16em;color:#7f94a8}
+.modConsole footer{border-top:1px solid #b1d7f22b;padding-top:1.13em}
+.modConsole footer button{gap:.7em;font-size:1em;min-height:max(38px,3em);padding:.6em 1.12em}
+#modRoll{border:1px solid #b5d8fc65;color:#d3e7f4}
+#modRoll:disabled{opacity:.42;cursor:default}
+#modRoll:hover:enabled{background:#cfe8fd21}
+#modHelp{margin-left:auto;font-size:.9em;letter-spacing:.03em;color:#b5c6d7}
+#modInstall{color:#04111d;font-weight:800;letter-spacing:.08em;min-width:11em;background:var(--tone);justify-content:space-between;clip-path:polygon(.75em 0,100% 0,100% calc(100% - .75em),calc(100% - .75em) 100%,0 100%,0 .75em)}
+#modInstall:hover{background:white}
+#modReset{color:var(--ink);padding-inline:0}
+#modMenu.review #modSlots{display:none}
+#modMenu.review .modCard{padding:1em}
+#modMenu.review .modBadge{width:100%;margin-inline:0;height:min(15vh,9em)}
+#modMenu.review .modCard:only-child{width:50%;justify-self:center}
+@media(max-width:980px),(max-height:610px){
+ #hud #modDock kbd{display:none}
+ #hud.testing #modDock{height:32px}
+ .modConsole{width:min(100%,150vh);gap:2.1vh}
+ .modConsole h2{font-size:1.64em}
+ #modCards{gap:.67em}
+ .modCard,#modMenu.review .modCard{padding:.83em .93em 1.2em}
+ .modCard strong{font-size:1.36em}
+ .modCard p{font-size:1em;line-height:1.45;margin-top:.34em}
+ .modBadge{height:18vh;margin:.28em -.93em .55em;width:calc(100% + 1.86em)}
+ .modConsole footer{padding-top:.69em}
+ #modDock{min-height:30px;gap:.32em;padding:.28em .56em}
+}
+@media(max-height:455px),(max-width:700px){
+ #hud.testing #modDock{padding-inline:.38em;font-size:11px}
+ .modConsole{width:100%;gap:1.95vh}
+ .modLabel{font-size:.92em}
+ #modCards{gap:.61em}
+ .modCard strong{font-size:1.26em}
+ .modCard p{line-height:1.4}
+ #modSlots{gap:.78em}
+ #modSlots li{padding:.36em 0}
+ .modConsole footer{padding-top:0;border:none}
+ #modHelp{display:none}
+ #modInstall{margin-left:auto}
+ #modDock svg{display:none}
+}
+@media(max-height:360px),(max-width:590px){
+ .modConsole{gap:1.4vh}
+ .modBadge{height:14vh}
+ .modCard,#modMenu.review .modCard{padding:.5em .62em .89em}
+ .modCard p{font-size:11px}
+ .modLabel{font-size:10px}
+ .modConsole h2{font-size:1.45em}
+ .modConsole footer button{min-height:32px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #modMenu{animation:show .16s ease-out}
+ .modCard{animation:modLoad .28s cubic-bezier(.16,.8,.29,1) backwards;animation-delay:calc(.046s * var(--order))}
+ .modBadge{transition:transform .21s ease-out}
+ .modCard[aria-pressed=true] .modBadge{transform:scale(1.06)}
+ .modCard[aria-pressed=true] .modDial{animation:modScan 28s linear infinite}
+ #modDock.available{animation:modReady .76s ease-in-out 3 alternate}
+}
+@keyframes modLoad{from{opacity:0;transform:translateY(13px)}}
+@keyframes modScan{to{transform:rotate(360deg)}}
+@keyframes modReady{from{background:#081623}to{background:#0b2537;box-shadow:inset 0 -2px currentColor,0 0 12px color-mix(in srgb,var(--tone) 45%,transparent)}}
+
+/* Two-pilot controls follow the tools row and keep the aiming area clear. */
+#teamDeck{position:absolute;right:var(--corner);top:calc(max(4.7%,var(--top) + 6px) + var(--toolSize) + 8px);display:flex;align-items:stretch;gap:var(--toolGap);font-size:clamp(11px,1vw,16px);z-index:4}
+#teamDeck button{position:relative;gap:.56em;min-height:2.92em;padding:0 .72em;background:linear-gradient(112deg,#0b2232f2,#06121eee);color:#e2f7ff;border:1px solid #a1e0ec5e;letter-spacing:.04em;font-weight:750;white-space:nowrap;overflow:hidden}
+#teamDeck button:enabled:hover{background:#183d50}
+#teamDeck #teamPull{min-width:8em}
+#teamDeck #teamAssist{min-width:11.5em}
+#teamDeck button:disabled{cursor:default;opacity:.84}
+#teamDeck kbd{font:600 .94em OX,sans-serif;border:1px solid #bdddef83;padding:.05em .36em;color:#c6e8ff;border-radius:2px;background:none}
+#teamDeck i{position:absolute;inset:auto 0 0;height:2px;transform-origin:left;background:#81eeff}
+#teamDeck b{color:#88f8ff;font:650 1em OX,sans-serif}
+#teamDeck #teamPull i{background:#ffb65c}
+#teamDeck button.locked{border-color:#f8b65a;color:#ffca83}
+#teamDeck .charged{border-color:#74ffdb;background:#093935f5;color:#b6ffed}
+#teamDeck .charged i{background:#74ffdb}
+#teamDeck .answer,#teamDeck .answer:enabled:hover{color:#09222b;background:#93ffe9;transition:none}
+#teamDeck .answer :is(kbd,b){color:#09222b;border-color:#09222b99}
+#teamDeck .answer i{background:#026c68}
+#rescuePing{position:absolute;translate:-50% -50%;z-index:4;padding:.28em .72em;color:#9bffdb;background:#061c21dc;border-bottom:2px solid currentColor;font-weight:800;font-size:clamp(11px,1.25vw,18px)}
+.touchViewport:not(.padMode) #teamDeck kbd{display:none}
+.touchViewport:not(.padMode) #teamDeck #teamPull{min-width:5.8em}
+.touchViewport:not(.padMode) #teamDeck #teamAssist{min-width:8.8em}
+.touchViewport #teamDeck button{min-height:40px;padding-inline:.65em}
+@media(max-width:960px),(max-height:520px){
+ #teamDeck{top:calc(max(4.7%,var(--top) + 6px) + var(--toolSize) + 5px)}
+ #teamDeck button{padding-inline:.55em;gap:.38em}
+}
+@media(orientation:portrait){
+ #teamDeck{top:max(19%,calc(var(--top) + 126px));flex-direction:column}
 }
 </style>
 <style>
@@ -1782,7 +2020,8 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
 <div id="view"></div>
 <section id="home" class="screen">
  <div id="hero"></div><canvas id="dust"></canvas>
- <div id="brand" aria-hidden="true"><svg><use href="#logo"/></svg>
+ <div id="brand" aria-hidden="true">
+  <span class="heliosMark"><svg><use href="#logo"/></svg><b>HELIOS–09</b><i></i>日蚀城</span>
   <span class="nyxMark"><svg viewBox="0 0 72 44">
    <path d="M0 2l28 11 7 14-17-7-7-10 14 8-2-3-14-6zM72 2 44 13 37 27l17-7 7-10-14 8 2-3 14-6z"/>
    <path fill="#b99bff" d="m15 23 17 7 4 12-9-9zm42 0-17 7-4 12 9-9z"/>
@@ -1809,7 +2048,7 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
  </div>
  </main>
  <div id="difficulty"><span>作战难度</span><button id="difficultyBtn" aria-label="切换难度"><b>‹</b><em id="level">标准</em><b>›</b></button><button class="bossChoice" aria-label="切换首领" id="chooseBoss"><svg viewBox="0 0 32 22"><path d="M1 2l12 5 3 6 3-6 12-5-5 8-6 3-4 8-4-8-6-3z"/></svg><small>首领</small><b>夜枭</b><i>›</i></button></div>
- <div id="release" aria-hidden="true"><i></i> V 2.43</div>
+ <div id="release" aria-hidden="true"><i></i> V 2.50</div>
 </section>
 <section id="hangar" class="screen" aria-labelledby="bayTitle" hidden>
  <div class="bayShade"></div>
@@ -1846,7 +2085,8 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
  </div>
   <div class="bayActions">
    <button id="launch" class="primary" aria-keyshortcuts="Enter"><span>确认出击</span><svg><use href="#next"/></svg></button>
- <div id="hangars"><button id="trial" aria-keyshortcuts="B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8"/><path d="M12 0V7M12 17V24M0 12H7M17 12H24"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>武器试射</button><button id="garage"><svg viewBox="0 0 28 22"><path fill="none" stroke="currentColor" stroke-width="1.9" d="M2 6h6l2-3h8l2 3h6v14H2Z"/><circle cx="14" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>机体鉴赏</button></div>
+   <button id="endless" aria-keyshortcuts="N" title="单人无尽模式 · 每三波迎战首领 (N)"><svg viewBox="0 0 32 18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" d="M16 9C9-1 2 1 2 9S9 19 16 9 30 1 30 9 23 19 16 9Z"/></svg>无尽模式</button>
+   <div id="hangars"><button id="trial" aria-keyshortcuts="B"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8"/><path d="M12 0V7M12 17V24M0 12H7M17 12H24"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>武器试射</button><button id="garage"><svg viewBox="0 0 28 22"><path fill="none" stroke="currentColor" stroke-width="1.9" d="M2 6h6l2-3h8l2 3h6v14H2Z"/><circle cx="14" cy="13" r="4" fill="none" stroke="currentColor" stroke-width="2"/></svg>机体鉴赏</button></div>
   </div>
   <div class="bayRecord"><span id="bayLevel"></span><small id="best"></small>
    <button id="compareOpen" aria-haspopup="dialog" aria-controls="compareRigs"><svg viewBox="0 0 24 22" fill="none" aria-hidden="true"><path d="M9 4H2v14h7M15 4h7v14h-7M12 1v20" fill="none" stroke="currentColor" stroke-width="2"/></svg>机甲对比</button>
@@ -1921,6 +2161,8 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
  <div id="opSign"><strong></strong><b></b></div>
  <div class="topShade"></div>
  <div class="bottomShade"></div>
+ <div id="raidMarks" hidden></div>
+ <div id="raidClear" hidden><b></b><span></span></div>
  <div id="bossHud">
    <div class="bossName"><span id="bName">赫利俄斯 <b>HELIOS-09</b></span><span id="phase">PHASE 01</span></div>
    <div class="track enemy"><i id="bhp"></i></div><div class="track stagger"><i id="stagger"></i></div>
@@ -1929,9 +2171,12 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
     <button id="lock0" type="button" aria-keyshortcuts="Y" title="锁定核心 · Y 循环切换目标"><kbd>Y</kbd><span>核心</span></button>
     <button id="lock2" type="button"><span></span><b></b><i></i></button>
    </div>
+   <button id="raidNext" type="button" hidden aria-keyshortcuts="Y"><kbd>Y</kbd><span>切换目标</span></button>
    <div id="alert" hidden><span id="intent" hidden></span><span id="aName"></span><b id="aHint"></b><div id="alarmBar"></div></div>
  </div>
- <div id="ticker"><i></i><span id="time">00:00</span><button id="cycleRig" hidden>切换机甲 <b>›</b></button></div>
+ <div id="ticker"><i></i><span id="time">00:00</span><button id="cycleRig" hidden>切换机甲 <b>›</b></button><button id="practice" aria-keyshortcuts="N" title="轮换练习 (N)" hidden>练反击</button>
+  <button id="modDock" hidden aria-keyshortcuts="B" title="本局强化 (B)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1 22 7v10l-10 6-10-6V7Zm0 3L5 8.6v6.8l7 4.4 7-4.4V8.6Zm0 3.3 4.3 4.4L12 16l-4.3-4.3Z" fill-rule="evenodd"/></svg><span></span><kbd>B</kbd></button>
+ </div>
  <div id="bearing" hidden><svg viewBox="0 0 36 36"><path d="M6 6 31 18 6 30 13 18Z"/><path d="M3 8 9 18 3 28" fill="none" stroke="#fff" stroke-width="1.6"/></svg><b></b></div>
  <div id="reticle">
   <svg viewBox="0 0 100 100" fill="none">
@@ -1949,8 +2194,9 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
  </div>
  <div id="finisher" hidden><div><svg><use href="#raptor"/></svg><strong></strong></div><b></b><i id="finTime"></i></div>
  <div id="note"></div>
+ <div id="counterCall" hidden><strong id="counterTag"></strong><span id="counterHint"></span><i id="counterBar"></i></div>
  <div id="self">
-  <div id="statusLine" hidden></div><div class="id"><svg><use href="#logo"/></svg><span><em id="hudName">游隼</em> <b id="hudCode">K–07</b></span><strong id="hpValue">1000</strong></div>
+  <div id="statusLine" hidden></div><div class="id"><svg><use href="#logo"/></svg><span><em id="hudName">游隼</em> <b id="hudCode">K–07</b></span><span id="modPlate" hidden></span><strong id="hpValue">1000</strong></div>
   <div class="track armor"><i id="php"></i></div>
   <div class="boost"><div class="track"><i id="d1"></i></div><div class="track"><i id="d2"></i></div></div>
   <div class="padHelp"><kbd>LS</kbd> 移动　<kbd>RS</kbd> 视角<br><kbd>X</kbd> 切换瞄准　<kbd>RS↓</kbd> 回正</div>
@@ -1985,8 +2231,28 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
   <div class="padTrack"></div><span class="padLegend">移动</span>
  </div>
  <div id="cinema" hidden><div id="cineTitle"></div><div id="cineSub"></div></div>
+ <div id="victoryShot" hidden>
+  <div><small id="shotTarget"></small><strong id="shotName"></strong></div>
+  <button id="skipShot" type="button" aria-keyshortcuts="Enter Escape Space">跳过 <svg><use href="#next"/></svg></button>
+ </div>
 </section>
 <div id="qualityTip" role="status" hidden></div>
+<section id="modMenu" class="screen" role="dialog" aria-modal="true" aria-labelledby="modTitle" hidden>
+ <div class="modConsole">
+  <header><div><small id="modPilot"></small><h2 id="modTitle">本局强化</h2></div>
+   <div id="modSource"></div>
+   <button id="modClose" aria-keyshortcuts="Escape"><span>稍后选择</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6" stroke="currentColor" stroke-width="2"/></svg></button>
+  </header>
+  <div id="modCards" aria-live="polite"></div>
+  <div id="modSlots"><span></span><ol></ol></div>
+  <footer>
+   <button id="modRoll" aria-keyshortcuts="R"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7.4 7.4 0 0 1 12.8-3.1l2 2M19 14a7.4 7.4 0 0 1-12.8 3.1l-2-2M20 3v6h-6m-4 6H4v6" fill="none" stroke="currentColor" stroke-width="2"/></svg><span></span><kbd>R</kbd></button>
+   <button id="modReset" hidden>重置试射</button>
+   <div id="modHelp"></div>
+   <button id="modInstall" aria-keyshortcuts="Enter"><span>确认安装</span><svg><use href="#next"/></svg></button>
+  </footer>
+ </div>
+</section>
 <section id="modal" class="screen" hidden>
  <button type="button" class="qualitySwitch" aria-keyshortcuts="G"><svg viewBox="0 0 28 24" fill="none" aria-hidden="true"><path d="M2 8 14 2l12 6-12 6L2 8Zm0 5 12 6 12-6M2 18l12 5 12-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg><span>画质</span><b>精致</b></button>
  <article>
@@ -2001,8 +2267,14 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
    <small>按下摇杆触发 LS↓、RS↓。单人按视图键摄影，暂停时上下滚动说明。<br>库卡十字键　↑ 快换　← 拆解　→ 搬运　↓ 炮台</small>
   </div>
   <p class="pilotTips" id="manualAction"></p>
+  <p><strong>无尽模式</strong>　在机库点「无尽模式」、按 N 或按手柄视图键。按 Y 或点「切换目标」换锁，先打紫色的长钉可以避开狙击。清场补充 12% 装甲，每三波击破首领即可过关，补充 25% 装甲。前四波各奖励一次强化。库卡在机群波改用集群熔切，首领波恢复拆解和搬运。</p>
+  <p><strong>外圈机组</strong>　按 X 切换手动瞄准，击毁外围机组让首领停机。等首领锁定后侧移，引它打中机组还能反伤。</p>
+  <p><strong>协同讨伐</strong>　按 H 吸引下一轮攻击。联动充满后，双方在 4 秒内各按一次 V，首领剩余装甲不超过 10% 时可联合处决。触屏点对应按钮，手柄按视图键联动、按住左摇杆再按视图键引战。队友倒地后靠近到 8 米内，保持 1.25 秒可抢修。</p>
   <p>点首领血条下的部件或按 Y 切换目标。手柄按住左摇杆再按下右摇杆。主武器打部件对本体造成 80% 伤害。部件亮橙时击破可打断蓄力，已经发射的导弹仍会落地。手动瞄准按实际落点判定。</p>
   <p>首领蓄力时，红线会跟随目标。等红线停止追踪，向侧面闪出火线。切换到手动瞄准还能击毁场外机组。</p>
+  <p>击破首领的两个武器部件、进入第二阶段和第三阶段，各获得一次本局强化。点左上角强化键或按 B，选一项再确认安装。手柄按住左摇杆再按菜单键，方向键选择，A 安装，X 重抽，B 返回。协同讨伐时队友也会暂停。武器试射可自由体验。</p>
+  <p>命中前 0.2 秒内机动，触发极限闪避。壁垒迎击盾撞、库卡重载释压和霜环冰镜可精准格挡。在 1.6 秒内用主武器命中，追加伤害并削减平衡。武器试射左上角可练反击、二阶段和三阶段，按 N 或按住手柄左摇杆再按视图键轮换。</p>
+  <p>赫利俄斯半血后会熔化地面，剩四分之一装甲时会向前冲阵。夜枭会引落断轨，进入失重领域后，地面机动可跃过双刃。终结镜头可点「跳过」、按空格或手柄 A 略过。</p>
   <p class="pointerGuide">点右上角「自动」或按 X 切换手动瞄准。准星靠近敌机会减速跟随，按住开火可辅助对准，快速划开即可脱离。左摇杆控制移动和位移方向，右半屏轻点普攻，长按连射，按住后滑动跟枪。直接滑动只转视角，双指或滚轮缩放。副武器和技能点对应按钮释放。僚机自主攻击。</p>
   <p class="accent" id="manualTips"></p>
   <p class="padOnly">菜单用左摇杆或十字键选择，A 确认，B 返回。联机选机用 LB / RB，输码时 X 删除。暂停时左右选操作，上下滚动，Y 切换画质。</p>
@@ -2011,6 +2283,8 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
  <div id="results" hidden>
    <div id="rank"></div>
    <p id="summary"></p>
+   <div id="counterResult" hidden></div>
+   <div id="modResult" hidden></div>
    <div id="stats"></div>
  </div>
  <div class="actions">
@@ -2026,7 +2300,7 @@ html:not(.padMode) #manualBody:after{content:'Xbox 手柄　/　连接后按任�
   <div id="photobar"><button id="demoForm" hidden>变形演示</button><button id="orbitTarget">切换机体</button><button id="zoomIn" aria-label="拉近">＋</button><button id="zoomOut" aria-label="拉远">−</button><button id="savePhoto">保存画面</button><button id="leavePhoto">返回</button></div>
   <div id="photoTip">拖动旋转　·　滚轮缩放　·　H 隐藏界面</div>
 </div>
-<dialog id="loreReader" data-src="./lore-v243.html" aria-label="世界观 · 借来的白昼">
+<dialog id="loreReader" data-src="./lore-v250.html" aria-label="世界观 · 借来的白昼">
  <button type="button" id="loreBack" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5 3 12l7 7M3 12h18"/></svg>返回游戏</button>
  <div id="loreStatus"><span role="status">正在打开《借来的白昼》</span><button type="button" id="loreRetry" hidden>重新加载</button></div>
 </dialog>
@@ -2045,7 +2319,7 @@ var EclipseViewport=(()=>{var d=Object.defineProperty;var E=Object.getOwnPropert
 
 (function startGame(attempt){
  const script=document.createElement("script")
- script.src="./game-v243.js?cn=1"+(attempt?"&retry="+attempt:"")
+ script.src="./game-v250.js?cn=1"+(attempt?"&retry="+attempt:"")
  script.onerror=function(){
    const step=document.getElementById("step")
    if(attempt<2){
